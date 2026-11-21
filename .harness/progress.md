@@ -292,3 +292,6 @@ Appended F068 block at end of _post-ux.scss: `.author__subscribe .subscribe-form
 
 ## F068 Test report (tester, session 86)
 init ok; verify cmds pass. Test-config build served statically, iframes at 375/1280 x light/dark on pi-bench: no horizontal overflow, input/label/button contrast AA (btn 6.68 light, 4.75 dark; input 14.7). DEFECT: at 1280 the Subscribe button computes display:none (theme `.author__urls-wrapper button{display:none}` @min-width:64em). Focus ring not verifiable (iframe not focused, :focus-visible false); CSS rules present. Emails/gap F052-F054 not touched by the diff. Result: fail.
+
+## Session 87 - F068 (retry)
+- Fixed: theme rule `.author__urls-wrapper button{display:none}` (>=64em) hid Subscribe; added higher-specificity `display:inline-block` rule in _post-ux.scss. Verified by headless Chrome screenshot at 1280 (input + blue Subscribe visible, Follow/location gap intact, Email once). Verify commands re-run OK.

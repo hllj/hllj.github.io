@@ -1013,6 +1013,7 @@ html[data-theme="dark"] .subscribe-form__input { background: #161b22; color: #e6
 .author__subscribe .subscribe-form__input:focus-visible,
 .author__subscribe .subscribe-form__btn:focus-visible { outline: 2px solid #1c55c4; outline-offset: 2px; }
 .author__subscribe .subscribe-form__btn:hover { background: #164aa8; }
+.author__urls-wrapper .author__subscribe .subscribe-form button.subscribe-form__btn { display: inline-block; align-self: flex-start; }
 html[data-theme="dark"] .author__subscribe .subscribe-form__input::placeholder { color: #8b96a3; }
 html[data-theme="dark"] .author__subscribe .subscribe-form__input:focus-visible,
 html[data-theme="dark"] .author__subscribe .subscribe-form__btn:focus-visible { outline-color: #79b8ff; }
