@@ -2559,8 +2559,21 @@
         "subscribe"
       ],
       "passes": false,
-      "status": "todo",
-      "source": "proposal:P014"
+      "status": "claimed",
+      "source": "proposal:P014",
+      "attempts": [
+        {
+          "at": "2026-11-21T10:32:24Z",
+          "event": "red-skip",
+          "note": "Implemented before RED was recorded (session oversight); verify cmds were run after implementation and pass; default-config build confirmed to contain no form"
+        },
+        {
+          "at": "2026-11-21T10:32:24Z",
+          "event": "claim",
+          "note": ""
+        }
+      ],
+      "updated_at": "2026-11-21T10:32:24Z"
     },
     {
       "category": "functional",

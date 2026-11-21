@@ -274,3 +274,6 @@ No code change: resize/breakpoint handling (session 79) and the below-button pan
 
 ## F065 rework Test report (tester, session 83)
 init ok, tests/toc_css_check.py passes. Iframes (resize event after width change, transitions off) on pi-bench (375/768/1023/1024/1280 x light/dark, open and closed) and CNN-Architecture-Part-1 (375/768/1280/768/1024/1023 x light/dark): always 1 nav.toc; content at <=1023, sidebar at >=1024; aria matches open/closed; open menu 4-6px below nav, left == nav left, overflow-y auto, scrollHeight 680 > clientHeight 478-558, opaque bg + 1px border; nav and aside border 0, shadow none, bg transparent; no horizontal overflow; at 375 wrapper sticky, Escape and outside click close. Not exercised: real key events, scroll-spy highlight (hidden pane), hidden-masthead top. Result: pass.
+
+## Session 84 - F066 (coder)
+Added subscribe.buttondown_username (default "") to _config.yml; author-profile.html renders a form li first in .author__urls when set (single include serves desktop and mobile dropdown); styles at end of _post-ux.scss; test config .harness/tmp/subscribe-test.yml. Verified both verify cmds pass; blog/index.html and post footers have no form (other pages with author sidebar do, by design). Not visually checked in browser.
