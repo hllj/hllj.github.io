@@ -45,3 +45,5 @@ coverage/
 yarn-error.log*
 vendor/bundle/
 .bundle/
+.coverage
+htmlcov/

@@ -1,0 +1,1 @@
+[{"id":"F059@2026-11-18T13:11:07Z","feature":"F059","passed_at":"2026-11-18T12:56:04Z","failed_at":"2026-11-18T13:11:07Z","note":"Dark mode: getComputedStyle(nav.toc).backgroundColor is rgb(22,27,34), not transparent (rule 'html[data-theme=dark] .toc { background: #161b22; ... }' still applies; also dark expanded). Seen at 375/7","status":"open"}]
