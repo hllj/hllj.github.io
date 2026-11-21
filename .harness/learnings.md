@@ -15,6 +15,7 @@
 - Post layout tweaks (lazy imgs) live in the single.html layout via Liquid; build-time image dims in `_plugins/img_dimensions.rb` (post_render hook).
 - Scope selectors to `.page__content` so teasers/related cards/avatars are untouched.
 - JS enhancements (table wrap, lightbox, copy button, TOC scroll-spy) are DOM-only; source HTML has no wrappers. Keep them idempotent (no double wrapping).
+- Author card (Follow list, subscribe form, RSS/Email rows): `_includes/author-profile.html`; Buttondown form is config-gated on `subscribe.buttondown_username` (default "" in _config.yml, so no form unless set). Owner guide: docs/subscribers.md; export script: scripts/export_subscribers.py (stdlib, needs BUTTONDOWN_API_KEY, supports --dry-run/--out).
 - Workflow commit pattern: `F0xx: claim`, `F0xx: <desc>`, `tester: F0xx pass|fail`.
 
 ## Gotchas
@@ -35,8 +36,11 @@
 
 ## Decisions
 - None from humans so far. Contrast target: dark text on tinted bg, AA or better (F018 used #1f2933, ~13:1).
+- Email subscription (P014/F066-F070) uses Buttondown; RSS link in author Follow list (F071) points to relative_url feed.xml.
 
 ## Open risks
-- Dark mode (F020/F021) is DONE and passing; new CSS must still be checked in dark mode (note: dark-mode year pill counts on /blog/ are nearly invisible).
-- Backlog TODO: F052-F057 (author sidebar consistency/spacing/duplicate Email, home Recent posts cards/tags/heading). 51/57 passing.
+- All 71 features pass. New CSS must still be checked in dark mode (dark-mode year pill counts on /blog/ are nearly invisible; emulated dark scheme does not reliably flip colours, so rely on token-driven CSS review).
+- Theme rule `.author__urls-wrapper button{display:none}` at >=64em hides buttons in the author card; new buttons there need a higher-specificity display override (F068).
+- Subscribe form focus ring and 375px Follow dropdown not browser-verified (hidden pane: :focus-visible false).
+- Buttondown live API/export and dashboard menu names (docs/subscribers.md) unverified against a real account.
 - Remote images get no dimensions; classic Pages builds skip _plugins.
