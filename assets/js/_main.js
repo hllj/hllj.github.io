@@ -28,9 +28,29 @@ $(document).ready(function() {
   });
 
   // Follow menu drop down
-  $(".author__urls-wrapper button").on("click", function() {
-    $(".author__urls").toggleClass("is--visible");
-    $(".author__urls-wrapper button").toggleClass("open");
+  var followBtn = $(".author__urls-wrapper button.btn");
+  var setFollowOpen = function(open, refocus) {
+    $(".author__urls").toggleClass("is--visible", open);
+    followBtn.toggleClass("open", open);
+    followBtn.attr("aria-expanded", open ? "true" : "false");
+    if (open) {
+      var input = $(".author__urls .subscribe-form__input").filter(":visible").first();
+      if (input.length) {
+        input.trigger("focus");
+      }
+    } else if (refocus) {
+      followBtn.first().trigger("focus");
+    }
+  };
+  followBtn.on("click", function() {
+    setFollowOpen(!$(".author__urls").hasClass("is--visible"), false);
+  });
+  // Close Follow menu with Esc key and return focus to the button
+  $(".author__urls-wrapper").on("keydown", function(e) {
+    if ((e.key === "Escape" || e.key === "Esc" || e.keyCode === 27) &&
+        $(".author__urls").hasClass("is--visible")) {
+      setFollowOpen(false, true);
+    }
   });
 
   // Close search screen with Esc key
