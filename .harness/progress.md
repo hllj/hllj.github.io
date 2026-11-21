@@ -277,3 +277,6 @@ init ok, tests/toc_css_check.py passes. Iframes (resize event after width change
 
 ## Session 84 - F066 (coder)
 Added subscribe.buttondown_username (default "") to _config.yml; author-profile.html renders a form li first in .author__urls when set (single include serves desktop and mobile dropdown); styles at end of _post-ux.scss; test config .harness/tmp/subscribe-test.yml. Verified both verify cmds pass; blog/index.html and post footers have no form (other pages with author sidebar do, by design). Not visually checked in browser.
+
+## F066 Test report (tester, session 84)
+init ok; replay not configured (exit 4), EX070 executed by hand: test-config build of /blog/pi-bench-harness-iterations/ contains embed-subscribe/testuser (200 via static server), one form only (single include serves desktop+mobile), email input, form placed first in .author__urls before social icons; default build has 0 embed-subscribe; blog/index.html has none, no form in post footer; username stripped of whitespace. Browser pane was tiny (width 0-400), so visual layout only loosely checked (dropdown block, form first, icons follow). No RED record (red-skip noted by coder). Result: pass. Replay: build with --config _config.yml,.harness/tmp/subscribe-test.yml and grep.
