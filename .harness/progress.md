@@ -295,3 +295,6 @@ init ok; verify cmds pass. Test-config build served statically, iframes at 375/1
 
 ## Session 87 - F068 (retry)
 - Fixed: theme rule `.author__urls-wrapper button{display:none}` (>=64em) hid Subscribe; added higher-specificity `display:inline-block` rule in _post-ux.scss. Verified by headless Chrome screenshot at 1280 (input + blue Subscribe visible, Follow/location gap intact, Email once). Verify commands re-run OK.
+
+## F068 retry Test report (tester, session 87)
+init ok; verify cmds pass. Fresh test-config build served statically, iframes at 375/1280 x light/dark (transitions off): Subscribe button now display block at 1280 (86px, inside list width) and 375; button/input/label colours follow theme (light #1c55c4/#fff, dark #2f6fdb/#161b22), no horizontal overflow, Email envelope once, subscribe li first. Focus ring not verifiable (hidden pane, :focus-visible false); CSS rule present. Gap F052-F054 untouched by diff. Result: pass.
