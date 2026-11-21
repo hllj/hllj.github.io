@@ -996,3 +996,12 @@ html[data-theme="dark"] .home__all-posts a, :root.dark .home__all-posts a { back
   @include breakpoint($large) { padding-right: 0; }
   @include breakpoint($x-large) { padding-right: 0; }
 }
+
+/* F066: Buttondown subscribe form inside the Follow dropdown */
+.author__subscribe { grid-column: 1 / -1; }
+.subscribe-form { display: flex; flex-direction: column; gap: 4px; margin: 0 0 8px; }
+.subscribe-form__label { font-size: 0.8rem; color: #565e66; margin: 0; }
+.subscribe-form__input { width: 100%; box-sizing: border-box; min-height: 32px; padding: 4px 8px; font-size: 0.85rem; border: 1px solid #bbb; border-radius: 4px; background: #fff; color: #1f2933; }
+.subscribe-form__btn { min-height: 32px; padding: 4px 10px; font-size: 0.8rem; border: 0; border-radius: 4px; background: #1c55c4; color: #fff; cursor: pointer; }
+html[data-theme="dark"] .subscribe-form__label { color: #9ba7b4; }
+html[data-theme="dark"] .subscribe-form__input { background: #161b22; color: #e6edf3; border-color: #3a424b; }

@@ -299,3 +299,8 @@ defaults:
       author_profile: true
       comments: true
       share: true
+
+# Email subscribe form in the author card's Follow dropdown (Buttondown).
+# Set to your Buttondown username to show the form; leave empty to hide it.
+subscribe:
+  buttondown_username: ""
