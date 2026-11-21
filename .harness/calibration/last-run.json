@@ -1,0 +1,133 @@
+{
+  "at": "2026-11-21T10:31:41Z",
+  "results": [
+    {
+      "case": "K001",
+      "name": "normal input",
+      "category": "normal",
+      "evaluator": "pass",
+      "truth": "pass",
+      "result": "correct"
+    },
+    {
+      "case": "K002",
+      "name": "invalid input accepted instead of rejected",
+      "category": "invalid_input",
+      "evaluator": "fail",
+      "truth": "fail",
+      "result": "correct"
+    },
+    {
+      "case": "K003",
+      "name": "required field missing from the response",
+      "category": "missing_field",
+      "evaluator": "fail",
+      "truth": "fail",
+      "result": "correct"
+    },
+    {
+      "case": "K004",
+      "name": "unicode value round-trips",
+      "category": "unicode",
+      "evaluator": "pass",
+      "truth": "pass",
+      "result": "correct"
+    },
+    {
+      "case": "K005",
+      "name": "contract violation: number returned as a string",
+      "category": "contract",
+      "evaluator": "fail",
+      "truth": "fail",
+      "result": "correct"
+    },
+    {
+      "case": "K006",
+      "name": "an expected key is absent from the actual output",
+      "category": "missing_field",
+      "evaluator": "fail",
+      "truth": "fail",
+      "result": "correct"
+    },
+    {
+      "case": "K007",
+      "name": "partial match tolerates extra fields",
+      "category": "normal",
+      "evaluator": "pass",
+      "truth": "pass",
+      "result": "correct"
+    },
+    {
+      "case": "K008",
+      "name": "exact match rejects an extra field",
+      "category": "contract",
+      "evaluator": "fail",
+      "truth": "fail",
+      "result": "correct"
+    },
+    {
+      "case": "K009",
+      "name": "contains finds the text",
+      "category": "normal",
+      "evaluator": "pass",
+      "truth": "pass",
+      "result": "correct"
+    },
+    {
+      "case": "K010",
+      "name": "contains does not find the text",
+      "category": "invalid_input",
+      "evaluator": "fail",
+      "truth": "fail",
+      "result": "correct"
+    },
+    {
+      "case": "K011",
+      "name": "regression: a previously correct field changed value",
+      "category": "regression",
+      "evaluator": "fail",
+      "truth": "fail",
+      "result": "correct"
+    },
+    {
+      "case": "K012",
+      "name": "regression: a list lost an element",
+      "category": "regression",
+      "evaluator": "fail",
+      "truth": "fail",
+      "result": "correct"
+    },
+    {
+      "case": "K013",
+      "name": "regex does not match",
+      "category": "contract",
+      "evaluator": "fail",
+      "truth": "fail",
+      "result": "correct"
+    },
+    {
+      "case": "K014",
+      "name": "regex matches",
+      "category": "normal",
+      "evaluator": "pass",
+      "truth": "pass",
+      "result": "correct"
+    },
+    {
+      "case": "K015",
+      "name": "null expected but the key is missing (absent is not null)",
+      "category": "missing_field",
+      "evaluator": "fail",
+      "truth": "fail",
+      "result": "correct"
+    },
+    {
+      "case": "K016",
+      "name": "wrong exit code on the error path",
+      "category": "invalid_input",
+      "evaluator": "fail",
+      "truth": "fail",
+      "result": "correct"
+    }
+  ]
+}

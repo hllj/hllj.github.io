@@ -23,3 +23,12 @@ notify.sh
 trigger.sh
 intake.sh
 server.pid
+evidence/
+.calibration_cases.snapshot
+tmp/
+coverage/*
+!coverage/baseline.json
+replay.sh
+report.sh
+coverage.sh
+calibrate.sh
