@@ -289,3 +289,6 @@ init ok; replay not configured/no examples (exit 2), steps executed by hand. Tes
 
 ## Session 86 - F068 (coder)
 Appended F068 block at end of _post-ux.scss: `.author__subscribe .subscribe-form__*` scoped rules (min-width 0 / max-width 100% so no overflow), :focus-visible ring (#1c55c4 light, #79b8ff dark), button hover, dark-mode button/placeholder colours. Existing F066 base styles already themed input/label in dark. No change to author-profile layout/spacing (F052-F054 untouched; Email still once). Both verify cmds pass. Not visually checked in a browser this session (CSS-only; ring/contrast chosen from existing tokens).
+
+## F068 Test report (tester, session 86)
+init ok; verify cmds pass. Test-config build served statically, iframes at 375/1280 x light/dark on pi-bench: no horizontal overflow, input/label/button contrast AA (btn 6.68 light, 4.75 dark; input 14.7). DEFECT: at 1280 the Subscribe button computes display:none (theme `.author__urls-wrapper button{display:none}` @min-width:64em). Focus ring not verifiable (iframe not focused, :focus-visible false); CSS rules present. Emails/gap F052-F054 not touched by the diff. Result: fail.

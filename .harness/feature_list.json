@@ -2647,16 +2647,22 @@
         "style"
       ],
       "passes": false,
-      "status": "claimed",
+      "status": "failing",
       "source": "proposal:P014",
-      "updated_at": "2026-11-21T10:36:50Z",
+      "updated_at": "2026-11-21T10:37:53Z",
       "attempts": [
         {
           "at": "2026-11-21T10:36:50Z",
           "event": "claim",
           "note": ""
+        },
+        {
+          "at": "2026-11-21T10:37:53Z",
+          "event": "fail",
+          "note": "At >=1024px the Subscribe button is display:none (theme rule '.author__urls-wrapper button{display:none}' @min-width:64em hides it); input shows without a button. Fix: scope that rule to the Follow toggle or add display:inline-block for .author__subscribe .subscribe-form__btn. Mobile 375 OK (button 108px, no overflow, contrast AA in light/dark); focus ring CSS present but not verifiable in hidden pane."
         }
-      ]
+      ],
+      "notes": "At >=1024px the Subscribe button is display:none (theme rule '.author__urls-wrapper button{display:none}' @min-width:64em hides it); input shows without a button. Fix: scope that rule to the Follow toggle or add display:inline-block for .author__subscribe .subscribe-form__btn. Mobile 375 OK (button 108px, no overflow, contrast AA in light/dark); focus ring CSS present but not verifiable in hidden pane."
     },
     {
       "category": "functional",
