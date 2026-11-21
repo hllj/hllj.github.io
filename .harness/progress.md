@@ -310,3 +310,6 @@ Added docs/subscribers.md (account, subscribe.buttondown_username, dashboard exp
 
 ## F070 Test report (tester, session 89)
 Verify cmd passes. Read docs/subscribers.md and followed it: _config.yml has subscribe.buttondown_username (default ""), .harness/build.sh exists, scripts/export_subscribers.py flags (--dry-run, --out) and BUTTONDOWN_API_KEY behaviour (no key -> error exit 1; dummy key dry-run -> masked, exit 0) match the doc; feed URL https://hllj.github.io/feed.xml equals rel=self in _site/feed.xml. Not verifiable: Buttondown dashboard menu names (Settings -> API, Automations -> RSS) are external UI. No examples/replay. Result: pass.
+
+## Session 90 - F071 (coder)
+Added RSS li (fa-fw fa-rss, span.label RSS, href via relative_url to feed.xml) in _includes/author-profile.html between Email and Keybase; no CSS added. RED recorded first; all 3 verify cmds pass (one fa-rss and one fa-envelope in ul.author__urls on pi-bench; feed.xml has <feed). Home page has one author card RSS (footer has a separate pre-existing fa-rss-square Feed link). Not visually checked in a browser; same markup as Email row so existing li/a CSS applies.

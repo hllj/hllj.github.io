@@ -74,6 +74,12 @@
         </li>
       {% endif %}
 
+      <li>
+        <a href="{{ site.feed.path | default: 'feed.xml' | prepend: '/' | relative_url }}">
+          <i class="fas fa-fw fa-rss" aria-hidden="true"></i><span class="label">RSS</span>
+        </a>
+      </li>
+
       {% if author.keybase %}
         <li>
           <a href="https://keybase.io/{{ author.keybase }}" itemprop="sameAs" rel="nofollow noopener noreferrer">

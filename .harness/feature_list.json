@@ -2839,8 +2839,21 @@
         "follow-dropdown"
       ],
       "passes": false,
-      "status": "todo",
-      "source": "proposal:P015"
+      "status": "claimed",
+      "source": "proposal:P015",
+      "attempts": [
+        {
+          "at": "2026-11-21T10:42:07Z",
+          "event": "red",
+          "note": "[0] cd /Users/hllj/hllj.github.io && bundle exec jekyll build --quiet --destination /private/tmp/hllj_rss; [1] python3 -c \"import re,sys;h=open('/private/tmp/hllj_rss/blog/pi-bench-harness-iterations/index.html').read();m=re.search(r'<ul class=\\\"author__urls.*?</ul>',h,re.S);u=m.group(0) if m else '"
+        },
+        {
+          "at": "2026-11-21T10:42:17Z",
+          "event": "claim",
+          "note": ""
+        }
+      ],
+      "updated_at": "2026-11-21T10:42:17Z"
     }
   ]
 }
