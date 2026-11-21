@@ -307,3 +307,6 @@ init ok; replay not configured (exit 4), EX071/EX072 executed by hand: no key ->
 
 ## Session 89 - F070 (coder)
 Added docs/subscribers.md (account, subscribe.buttondown_username, dashboard export, scripts/export_subscribers.py with BUTTONDOWN_API_KEY/--dry-run/--out, RSS-to-email with https://hllj.github.io/feed.xml, confirmed against _site/feed.xml self link). Verify cmd passes. Dashboard menu names are from memory of Buttondown UI; may drift.
+
+## F070 Test report (tester, session 89)
+Verify cmd passes. Read docs/subscribers.md and followed it: _config.yml has subscribe.buttondown_username (default ""), .harness/build.sh exists, scripts/export_subscribers.py flags (--dry-run, --out) and BUTTONDOWN_API_KEY behaviour (no key -> error exit 1; dummy key dry-run -> masked, exit 0) match the doc; feed URL https://hllj.github.io/feed.xml equals rel=self in _site/feed.xml. Not verifiable: Buttondown dashboard menu names (Settings -> API, Automations -> RSS) are external UI. No examples/replay. Result: pass.
