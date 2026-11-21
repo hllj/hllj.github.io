@@ -2647,8 +2647,16 @@
         "style"
       ],
       "passes": false,
-      "status": "todo",
-      "source": "proposal:P014"
+      "status": "claimed",
+      "source": "proposal:P014",
+      "updated_at": "2026-11-21T10:36:50Z",
+      "attempts": [
+        {
+          "at": "2026-11-21T10:36:50Z",
+          "event": "claim",
+          "note": ""
+        }
+      ]
     },
     {
       "category": "functional",
