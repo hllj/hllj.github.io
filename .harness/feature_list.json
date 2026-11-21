@@ -2558,8 +2558,8 @@
         "author",
         "subscribe"
       ],
-      "passes": false,
-      "status": "claimed",
+      "passes": true,
+      "status": "passing",
       "source": "proposal:P014",
       "attempts": [
         {
@@ -2571,9 +2571,14 @@
           "at": "2026-11-21T10:32:24Z",
           "event": "claim",
           "note": ""
+        },
+        {
+          "at": "2026-11-21T10:33:14Z",
+          "event": "pass",
+          "note": ""
         }
       ],
-      "updated_at": "2026-11-21T10:32:24Z"
+      "updated_at": "2026-11-21T10:33:14Z"
     },
     {
       "category": "functional",
