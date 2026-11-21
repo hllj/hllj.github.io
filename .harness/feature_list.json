@@ -2776,14 +2776,19 @@
         "subscribe",
         "docs"
       ],
-      "passes": false,
-      "status": "claimed",
+      "passes": true,
+      "status": "passing",
       "source": "proposal:P014",
-      "updated_at": "2026-11-21T10:41:23Z",
+      "updated_at": "2026-11-21T10:41:43Z",
       "attempts": [
         {
           "at": "2026-11-21T10:41:23Z",
           "event": "claim",
+          "note": ""
+        },
+        {
+          "at": "2026-11-21T10:41:43Z",
+          "event": "pass",
           "note": ""
         }
       ]
