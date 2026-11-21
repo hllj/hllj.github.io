@@ -298,3 +298,6 @@ init ok; verify cmds pass. Test-config build served statically, iframes at 375/1
 
 ## F068 retry Test report (tester, session 87)
 init ok; verify cmds pass. Fresh test-config build served statically, iframes at 375/1280 x light/dark (transitions off): Subscribe button now display block at 1280 (86px, inside list width) and 375; button/input/label colours follow theme (light #1c55c4/#fff, dark #2f6fdb/#161b22), no horizontal overflow, Email envelope once, subscribe li first. Focus ring not verifiable (hidden pane, :focus-visible false); CSS rule present. Gap F052-F054 untouched by diff. Result: pass.
+
+## Session 88 - F069 (coder)
+Added scripts/export_subscribers.py (stdlib): GET api.buttondown.com/v1/subscribers with Token auth, follows `next` pagination, CSV columns email,creation_date,type to stdout or --out; --dry-run prints endpoint + masked header; missing key -> stderr error, exit 1. RED recorded first (script missing), all 3 verify cmds pass. Live API not exercised (needs a real key; field names email_address/email fallback are from docs).

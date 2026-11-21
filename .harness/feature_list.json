@@ -2735,8 +2735,21 @@
         "scripts"
       ],
       "passes": false,
-      "status": "todo",
-      "source": "proposal:P014"
+      "status": "claimed",
+      "source": "proposal:P014",
+      "attempts": [
+        {
+          "at": "2026-11-21T10:39:59Z",
+          "event": "red",
+          "note": "[1] cd /Users/hllj/hllj.github.io && env -u BUTTONDOWN_API_KEY python3 scripts/export_subscribers.py; test $? -eq 1; [1] cd /Users/hllj/hllj.github.io && env -u BUTTONDOWN_API_KEY python3 scripts/export_subscribers.py 2>&1 | grep -q BUTTONDOWN_API_KEY; [1] cd /Users/hllj/hllj.github.io && BUTTONDOWN"
+        },
+        {
+          "at": "2026-11-21T10:40:02Z",
+          "event": "claim",
+          "note": ""
+        }
+      ],
+      "updated_at": "2026-11-21T10:40:02Z"
     },
     {
       "category": "docs",
