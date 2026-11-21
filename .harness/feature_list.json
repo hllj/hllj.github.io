@@ -2734,8 +2734,8 @@
         "subscribe",
         "scripts"
       ],
-      "passes": false,
-      "status": "claimed",
+      "passes": true,
+      "status": "passing",
       "source": "proposal:P014",
       "attempts": [
         {
@@ -2747,9 +2747,14 @@
           "at": "2026-11-21T10:40:02Z",
           "event": "claim",
           "note": ""
+        },
+        {
+          "at": "2026-11-21T10:40:55Z",
+          "event": "pass",
+          "note": ""
         }
       ],
-      "updated_at": "2026-11-21T10:40:02Z"
+      "updated_at": "2026-11-21T10:40:55Z"
     },
     {
       "category": "docs",
