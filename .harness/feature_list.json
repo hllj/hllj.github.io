@@ -2777,8 +2777,16 @@
         "docs"
       ],
       "passes": false,
-      "status": "todo",
-      "source": "proposal:P014"
+      "status": "claimed",
+      "source": "proposal:P014",
+      "updated_at": "2026-11-21T10:41:23Z",
+      "attempts": [
+        {
+          "at": "2026-11-21T10:41:23Z",
+          "event": "claim",
+          "note": ""
+        }
+      ]
     },
     {
       "category": "functional",

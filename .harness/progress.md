@@ -304,3 +304,6 @@ Added scripts/export_subscribers.py (stdlib): GET api.buttondown.com/v1/subscrib
 
 ## F069 Test report (tester, session 88)
 init ok; replay not configured (exit 4), EX071/EX072 executed by hand: no key -> stderr names BUTTONDOWN_API_KEY, exit 1 (whitespace-only key too); --dry-run with dummy -> prints GET https://api.buttondown.com/v1/subscribers and masked "Token du***", exit 0, no network. Probes via temp mock server (endpoint overridden in a temp wrapper): 2-page pagination followed, CSV header + rows, comma/quote escaping correct, --out FILE writes same CSV; invalid key against real API -> clean "HTTP 401" error, exit 1. Real-key export not exercised (human step); field names email_address/creation_date/type from docs. Stdlib only. Red record present. Result: pass. Replay: run the two commands in the examples.
+
+## Session 89 - F070 (coder)
+Added docs/subscribers.md (account, subscribe.buttondown_username, dashboard export, scripts/export_subscribers.py with BUTTONDOWN_API_KEY/--dry-run/--out, RSS-to-email with https://hllj.github.io/feed.xml, confirmed against _site/feed.xml self link). Verify cmd passes. Dashboard menu names are from memory of Buttondown UI; may drift.
