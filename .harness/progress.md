@@ -301,3 +301,6 @@ init ok; verify cmds pass. Fresh test-config build served statically, iframes at
 
 ## Session 88 - F069 (coder)
 Added scripts/export_subscribers.py (stdlib): GET api.buttondown.com/v1/subscribers with Token auth, follows `next` pagination, CSV columns email,creation_date,type to stdout or --out; --dry-run prints endpoint + masked header; missing key -> stderr error, exit 1. RED recorded first (script missing), all 3 verify cmds pass. Live API not exercised (needs a real key; field names email_address/email fallback are from docs).
+
+## F069 Test report (tester, session 88)
+init ok; replay not configured (exit 4), EX071/EX072 executed by hand: no key -> stderr names BUTTONDOWN_API_KEY, exit 1 (whitespace-only key too); --dry-run with dummy -> prints GET https://api.buttondown.com/v1/subscribers and masked "Token du***", exit 0, no network. Probes via temp mock server (endpoint overridden in a temp wrapper): 2-page pagination followed, CSV header + rows, comma/quote escaping correct, --out FILE writes same CSV; invalid key against real API -> clean "HTTP 401" error, exit 1. Real-key export not exercised (human step); field names email_address/creation_date/type from docs. Stdlib only. Red record present. Result: pass. Replay: run the two commands in the examples.
