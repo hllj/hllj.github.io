@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" role="img" aria-labelledby="t d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title id="t">wreck-it-ralph: vòng trong, vòng ngoài và kỷ luật bao quanh</title>
+  <desc id="d">Vòng ngoài lấy feature từ backlog bị khoá, đưa vào vòng trong gồm coder, lệnh verify, tester và gate cuối session; fail thì thử lại kèm lý do, fail ba lần thì needs_human; pass thì commit và quay lại backlog. Kỷ luật loop engineering bao quanh cả hai vòng.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#374151"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#b91c1c"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="640" fill="#ffffff"/>
+
+  <!-- Loop engineering band -->
+  <rect x="20" y="20" width="960" height="600" rx="20" fill="#eef2ff" stroke="#6366f1" stroke-width="2"/>
+  <text x="50" y="55" font-size="19" font-weight="700" fill="#3730a3">Kỷ luật bao quanh cả hai vòng (từ Loop engineering)</text>
+  <g font-size="12" text-anchor="middle" fill="#312e81">
+    <g><rect x="50" y="75" width="172" height="52" rx="9" fill="#fff" stroke="#a5b4fc"/><text x="136" y="97" font-weight="700" font-size="13">Trigger</text><text x="136" y="115">cron · launchd · Actions</text></g>
+    <g><rect x="234" y="75" width="172" height="52" rx="9" fill="#fff" stroke="#a5b4fc"/><text x="320" y="97" font-weight="700" font-size="13">Rollout</text><text x="320" y="115">L1 shadow → L3 unattended</text></g>
+    <g><rect x="418" y="75" width="172" height="52" rx="9" fill="#fff" stroke="#a5b4fc"/><text x="504" y="97" font-weight="700" font-size="13">Trust gate</text><text x="504" y="115">duyệt config, lệnh verify</text></g>
+    <g><rect x="602" y="75" width="172" height="52" rx="9" fill="#fff" stroke="#a5b4fc"/><text x="688" y="97" font-weight="700" font-size="13">Ngân sách + ledger</text><text x="688" y="115">token · tiền · thời gian</text></g>
+    <g><rect x="786" y="75" width="164" height="52" rx="9" fill="#fff" stroke="#a5b4fc"/><text x="868" y="97" font-weight="700" font-size="13">Mã dừng + events</text><text x="868" y="115">xong · kẹt · hết ngân sách</text></g>
+  </g>
+
+  <!-- Harness: outer loop -->
+  <rect x="50" y="155" width="900" height="425" rx="16" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+  <text x="75" y="187" font-size="18" font-weight="700" fill="#065f46">Vòng ngoài · backlog và bàn giao (từ Harness)</text>
+  <text x="75" y="207" font-size="13" fill="#047857">mỗi session đúng một feature, bàn giao qua file, không qua trí nhớ agent</text>
+
+  <!-- Backlog -->
+  <g font-size="13" fill="#111827">
+    <rect x="75" y="235" width="200" height="165" rx="10" fill="#fff" stroke="#34d399"/>
+    <text x="90" y="260" font-weight="700">Backlog (bị khoá)</text>
+    <text x="90" y="283">feature_list.json</text>
+    <text x="90" y="303">examples khoá, bằng chứng</text>
+    <text x="90" y="323">progress.md · init.sh</text>
+    <text x="90" y="355" fill="#047857" font-weight="600">chọn feature sẵn sàng →</text>
+    <text x="90" y="378" fill="#047857" font-size="12">(initializer dựng lần đầu)</text>
+    <rect x="75" y="420" width="200" height="80" rx="10" fill="#fff" stroke="#34d399"/>
+    <text x="90" y="445" font-weight="700">Proposal</text>
+    <text x="90" y="466">người duyệt rồi mới</text>
+    <text x="90" y="485">được vào backlog</text>
+  </g>
+  <path d="M175 420 V402" stroke="#374151" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+
+  <!-- Ralph: inner loop -->
+  <rect x="320" y="225" width="610" height="265" rx="14" fill="#fff7ed" stroke="#f59e0b" stroke-width="2"/>
+  <text x="345" y="251" font-size="16" font-weight="700" fill="#92400e">Vòng trong · thử lại một feature (từ Ralph)</text>
+
+  <g font-size="13" text-anchor="middle" fill="#111827">
+    <g><rect x="345" y="275" width="120" height="65" rx="10" fill="#fff" stroke="#9ca3af"/><text x="405" y="296" font-weight="700" font-size="14">Coder</text><text x="405" y="314">context mới</text><text x="405" y="331">chỉ được claim</text></g>
+    <g><rect x="490" y="275" width="120" height="65" rx="10" fill="#fff" stroke="#9ca3af"/><text x="550" y="296" font-weight="700" font-size="14">Lệnh verify</text><text x="550" y="314">chạy trong gate</text><text x="550" y="331">fail → bỏ tester</text></g>
+    <g><rect x="635" y="275" width="120" height="65" rx="10" fill="#fff" stroke="#9ca3af"/><text x="695" y="296" font-weight="700" font-size="14">Tester</text><text x="695" y="314">context mới</text><text x="695" y="331">PASS hoặc FAIL</text></g>
+    <g><rect x="800" y="275" width="115" height="65" rx="10" fill="#fff" stroke="#9ca3af"/><text x="857" y="296" font-weight="700" font-size="14">Gate cuối</text><text x="857" y="314">session</text><text x="857" y="331">reset nếu sai luật</text></g>
+  </g>
+  <g stroke="#374151" stroke-width="2" fill="none" marker-end="url(#arr)">
+    <path d="M275 307 H343"/>
+    <path d="M465 307 H488"/>
+    <path d="M610 307 H633"/>
+    <path d="M755 307 H798"/>
+  </g>
+  <text x="777" y="298" font-size="11" text-anchor="middle" fill="#047857" font-weight="700">PASS</text>
+
+  <!-- fail loop -->
+  <g stroke="#b91c1c" stroke-width="2" fill="none">
+    <path d="M550 340 V395 H405 V342" marker-end="url(#arrR)"/>
+    <path d="M695 340 V395 H550"/>
+  </g>
+  <text x="600" y="416" font-size="12" text-anchor="middle" fill="#b91c1c" font-weight="600">fail: thử lại ở context mới, kèm lý do và lời dặn không lặp lại</text>
+  <rect x="405" y="430" width="435" height="38" rx="9" fill="#fef2f2" stroke="#fca5a5" stroke-dasharray="5 4"/>
+  <text x="622" y="454" font-size="12.5" text-anchor="middle" fill="#991b1b">fail 3 lần liên tiếp → needs_human, vòng lặp đi làm feature khác</text>
+
+  <!-- pass -> commit -->
+  <path d="M857 340 V508" stroke="#374151" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <rect x="330" y="510" width="600" height="55" rx="10" fill="#fff" stroke="#34d399"/>
+  <text x="345" y="533" font-size="14" font-weight="700" fill="#111827">Commit · ghi progress.md</text>
+  <text x="345" y="553" font-size="12.5" fill="#047857">cứ 10 session: curator chắt lọc progress.md → learnings.md cho mọi agent đọc trước</text>
+  <path d="M330 538 H62 V320 H73" stroke="#374151" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <text x="190" y="560" font-size="12" text-anchor="middle" fill="#047857" font-weight="600">feature kế tiếp</text>
+</svg>
