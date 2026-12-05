@@ -194,3 +194,7 @@ Replay by hand: BASE_URL=http://127.0.0.1:4000 .harness/replay.sh F075
 
 ## Session 97 - F066 (coder), 2026-12-05
 Re-verification only (P018 rewording): no product code change. red --skip; 2 verify cmds exit 0; replay 1/1 against a testuser build; self-probe recorded (username variants, read-only dest, stale output). No contract. Nothing submitted to Buttondown. Replay on the default dev server fails by design (real username).
+
+## F066 Test report (tester, session 97): PASS
+Ran: init ok. Fresh builds into the scratchpad. testuser build served by http.server: replay 1/1; negative control (empty-username build) fails 0/1 as it should. 2 verify cmds exit 0. 31 footer pages per variant: testuser = one form each, before #footer; "" / "   " / key removed = none; "  padded  " stripped; a"b<x escaped in action; bare null override keeps the base value (Jekyll merge). Post sidebar links present with empty username. Headless Chrome 1280 (temp HOME) on /404.html and a post: band above footer, absent and no leftover box when empty. No contract. Coverage unavailable (exit 4). Regression: F075 replay 3/3, F071 verify ok. No form submitted. RED is a red-skip (behaviour pre-existing).
+Replay by hand: build with _config.yml,.harness/tmp/subscribe-test.yml, serve it, BASE_URL=<url> .harness/replay.sh F066

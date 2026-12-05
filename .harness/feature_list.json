@@ -2559,8 +2559,8 @@
         "footer",
         "author"
       ],
-      "passes": false,
-      "status": "claimed",
+      "passes": true,
+      "status": "passing",
       "source": "proposal:P014",
       "attempts": [
         {
@@ -2614,9 +2614,14 @@
           "at": "2026-12-05T14:58:01Z",
           "event": "claim",
           "note": ""
+        },
+        {
+          "at": "2026-12-05T15:00:26Z",
+          "event": "pass",
+          "note": ""
         }
       ],
-      "updated_at": "2026-12-05T14:58:01Z"
+      "updated_at": "2026-12-05T15:00:26Z"
     },
     {
       "category": "functional",
