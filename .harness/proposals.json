@@ -1153,6 +1153,173 @@
         "drop": []
       },
       "decided_at": "2026-11-21T10:28:57Z"
+    },
+    {
+      "id": "P016",
+      "status": "approved",
+      "by": "planner",
+      "reason": "Improve subscribe form UI and add end of post subscribe box",
+      "at": "2026-12-05T08:50:33Z",
+      "payload": {
+        "add": [
+          {
+            "id": "F072",
+            "category": "style",
+            "priority": 72,
+            "description": "Subscribe form and author card redesign. On desktop (>=1024px) the do-nothing Follow button is gone and the author card always shows a compact bordered subscribe card (heading 'Get new posts by email', full-width email input, full-width 'Subscribe' button, note 'No spam. Unsubscribe anytime.') above an evenly aligned list of location and social links. Below 1024px the Follow button still opens a dropdown containing the same form and links.",
+            "steps": [
+              "At 1024, 1280 and 1600px open /, /about/ and a post: no Follow button; the card has a border and rounded corners, is no wider than the sidebar, and the input and button have the same width",
+              "Type a very long email address: nothing overflows and the page does not scroll sideways",
+              "Location sits on its own full-width row, not in the social links grid; Email and RSS each appear once; at least 12px between the card and the location",
+              "At 375 and 768px: Follow opens a dropdown with the same heading, input, button and note above the links, inside the viewport; focus moves to the input; Escape closes it and returns focus to Follow",
+              "An empty value or 'abc' is blocked by browser validation; a valid submit targets Buttondown in a new tab (do not submit a real address in tests)",
+              "In light and dark mode, text, placeholder, button and focus rings meet AA contrast",
+              "Open the dropdown below 1024px and resize across 1024px both ways: no broken or stuck state",
+              "At 1280px a post's table of contents still behaves as before (the sticky sidebar check in assets/js/_main.js depends on Follow button visibility)",
+              "Implementation notes: the .author__urls-wrapper .btn inline-flex rule and the li:first-child grid rule in _sass/minimal-mistakes/_post-ux.scss cause the current bugs; also see _sass/minimal-mistakes/_sidebar.scss and _includes/author-profile.html. Keep the form before the social links in the HTML, keep class author__subscribe, add no envelope icon to .author__urls, and rebuild main.min.js with npm run build:js if _main.js changes",
+              "Build with an empty subscribe.buttondown_username: no form, note or empty card; the links still show"
+            ],
+            "verify": [
+              "bash .harness/build.sh",
+              "python3 -c \"import re;h=open('_site/blog/pi-bench-harness-iterations/index.html').read();m=re.search(r'<ul class=.author__urls.*?</ul>',h,re.S);u=m.group(0) if m else '';assert u.count('embed-subscribe/van_hop3499')==1 and u.count('No spam. Unsubscribe anytime.')==1 and 'Get new posts by email' in u and u.index('author__subscribe')<u.index('fa-twitter')\"",
+              "python3 -c \"h=open('_site/about/index.html').read();assert h.count('embed-subscribe/van_hop3499')==1 and h.count('No spam. Unsubscribe anytime.')==1\"",
+              "printf 'subscribe:\\n  buttondown_username: \"\"\\n' > /private/tmp/hllj_sub_off.yml && bundle exec jekyll build --quiet --config _config.yml,/private/tmp/hllj_sub_off.yml --destination /private/tmp/hllj_sub_off && ! grep -Eq 'embed-subscribe|No spam. Unsubscribe anytime' /private/tmp/hllj_sub_off/blog/pi-bench-harness-iterations/index.html"
+            ],
+            "examples": [
+              {
+                "id": "EX074",
+                "name": "post shows subscribe note",
+                "confirmed_by": "user",
+                "input": {
+                  "method": "GET",
+                  "path": "/blog/pi-bench-harness-iterations/",
+                  "headers": {},
+                  "query": {},
+                  "body": {}
+                },
+                "expect": {
+                  "status": 200,
+                  "body": "No spam. Unsubscribe anytime."
+                },
+                "assertions": {
+                  "status": "exact",
+                  "body": "contains"
+                }
+              },
+              {
+                "id": "EX075",
+                "name": "about page form posts to Buttondown",
+                "input": {
+                  "method": "GET",
+                  "path": "/about/",
+                  "headers": {},
+                  "query": {},
+                  "body": {}
+                },
+                "expect": {
+                  "status": 200,
+                  "body": "https://buttondown.com/api/emails/embed-subscribe/van_hop3499"
+                },
+                "assertions": {
+                  "status": "exact",
+                  "body": "contains"
+                }
+              }
+            ],
+            "assumptions": [
+              "On mobile the dropdown button keeps the label Follow",
+              "Submitting opens Buttondown in a new tab; there is no success message on the blog",
+              "The set of social links is unchanged",
+              "This replaces the earlier desktop Follow button behaviour (F053, F067)",
+              "On desktop the subscribe field does not take focus automatically when the page loads",
+              "With no Buttondown username, desktop shows the links with no Follow button and no card"
+            ],
+            "depends_on": [],
+            "tags": [
+              "author",
+              "subscribe",
+              "style"
+            ]
+          },
+          {
+            "id": "F073",
+            "category": "functional",
+            "priority": 73,
+            "description": "Blog posts show one subscribe box after the post content, before the share buttons and related posts, with heading 'Get new posts by email', an email input, a 'Subscribe' button and the note 'No spam. Unsubscribe anytime.'. It submits to Buttondown the same way as the author card form. It is not shown on other pages or when the Buttondown username is empty.",
+            "steps": [
+              "Open a post: exactly one box (class post-subscribe) appears after the post text and before 'Share on' and the related posts",
+              "At 375, 768 and 1280px the box fits the text column with no horizontal overflow, including with a very long email address",
+              "In light and dark mode, text, placeholder, button and focus rings meet AA contrast",
+              "An empty value or 'abc' is blocked by browser validation; a valid submit targets Buttondown in a new tab (do not submit a real address in tests)",
+              "The box and the author card form have distinct input ids, and clicking each label focuses its own input",
+              "Below 1024px, opening the Follow dropdown still focuses the dropdown's input, not the box after the post",
+              "/, /blog/ and /about/ have no box; print preview of a post does not show it",
+              "Build with an empty subscribe.buttondown_username: no box and no empty border or spacing left behind"
+            ],
+            "verify": [
+              "bash .harness/build.sh",
+              "python3 -c \"import re;h=open('_site/blog/pi-bench-harness-iterations/index.html').read();m=re.search(r'<ul class=.author__urls.*?</ul>',h,re.S);u=m.group(0) if m else '';r=h.replace(u,'');assert u.count('embed-subscribe/van_hop3499')==1 and h.count('embed-subscribe/van_hop3499')==2 and r.count('embed-subscribe/van_hop3499')==1 and r.count('No spam. Unsubscribe anytime.')==1 and r.count('Get new posts by email')==1\"",
+              "python3 -c \"h=open('_site/blog/pi-bench-harness-iterations/index.html').read();i=h.index('post-subscribe');assert h.index('page__content')<i<h.index('page__share')<h.index('page__related')\"",
+              "python3 -c \"import re;h=open('_site/blog/pi-bench-harness-iterations/index.html').read();t=[x for x in re.findall(r'<input[^>]*>',h) if 'email' in x];ids=[m.group(1) for x in t for m in [re.search(r' id=.([A-Za-z0-9_-]+)',x)] if m];assert len(t)==2 and len(set(ids))==2\"",
+              "python3 -c \"assert all('post-subscribe' not in open('_site/'+p).read() for p in ['index.html','blog/index.html','about/index.html'])\"",
+              "printf 'subscribe:\\n  buttondown_username: \"\"\\n' > /private/tmp/hllj_sub_off.yml && bundle exec jekyll build --quiet --config _config.yml,/private/tmp/hllj_sub_off.yml --destination /private/tmp/hllj_sub_off && ! grep -Eq 'post-subscribe|embed-subscribe' /private/tmp/hllj_sub_off/blog/pi-bench-harness-iterations/index.html"
+            ],
+            "examples": [
+              {
+                "id": "EX076",
+                "name": "post has subscribe box after content",
+                "input": {
+                  "method": "GET",
+                  "path": "/blog/pi-bench-harness-iterations/",
+                  "headers": {},
+                  "query": {},
+                  "body": {}
+                },
+                "expect": {
+                  "status": 200,
+                  "body": "post-subscribe"
+                },
+                "assertions": {
+                  "status": "exact",
+                  "body": "contains"
+                }
+              }
+            ],
+            "assumptions": [
+              "The box appears on every dated blog post, with no per-post opt-out",
+              "The box uses the same wording as the author card",
+              "It is always visible in the page flow: no popup, dismiss button or remembered state",
+              "Readers see both the author card form and the box on a post",
+              "Submitting opens Buttondown in a new tab; there is no success message on the blog",
+              "The box is left out of printed pages"
+            ],
+            "depends_on": [
+              "F072"
+            ],
+            "tags": [
+              "subscribe",
+              "post"
+            ]
+          }
+        ],
+        "amend": [
+          {
+            "id": "F066",
+            "description": "Author card contains a Buttondown email subscribe form (label, email input, Subscribe button; POST to https://buttondown.com/api/emails/embed-subscribe/<username>) placed above the existing social links. The username comes from the single config value subscribe.buttondown_username in _config.yml; if it is empty, no form is rendered and only the social links show. Layout on desktop and mobile is defined by F072; the box after post content is defined by F073.",
+            "steps": [
+              "Build with .harness/tmp/subscribe-test.yml (username testuser) and open a post: the author card form is above the social links and its action contains /api/emails/embed-subscribe/testuser",
+              "Build with an override config that sets subscribe.buttondown_username to an empty string: no subscribe form on the post, and the social links still show",
+              "The blog index has no subscribe form outside the author card"
+            ],
+            "verify": [
+              "cd /Users/hllj/hllj.github.io && bundle exec jekyll build --quiet --config _config.yml,.harness/tmp/subscribe-test.yml --destination /private/tmp/hllj_sub_on && python3 -c \"import sys;h=open('/private/tmp/hllj_sub_on/blog/pi-bench-harness-iterations/index.html').read();i=h.find('embed-subscribe/testuser');sys.exit(0 if i>0 and 'type=\\\"email\\\"' in h and h.find('fa-twitter',i)>i else 1)\"",
+              "cd /Users/hllj/hllj.github.io && printf 'subscribe:\\n  buttondown_username: \"\"\\n' > /private/tmp/hllj_sub_empty.yml && bundle exec jekyll build --quiet --config _config.yml,/private/tmp/hllj_sub_empty.yml --destination /private/tmp/hllj_sub_empty && ! grep -q 'embed-subscribe' /private/tmp/hllj_sub_empty/blog/pi-bench-harness-iterations/index.html"
+            ]
+          }
+        ],
+        "drop": []
+      },
+      "decided_at": "2026-12-05T08:51:07Z"
     }
   ]
 }
