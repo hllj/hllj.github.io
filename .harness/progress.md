@@ -191,3 +191,6 @@ Superseded (not filed as regression, P018 asks for it): F073 example EX076 and v
 Out of scope (pre-existing): CNN-Architecture-Part-2 and SVM-Introduction-Part-1..3 overflow horizontally at 320/375 (388-512px). The band also shows under the search overlay, as the footer does.
 Not covered: real Buttondown response, other browsers.
 Replay by hand: BASE_URL=http://127.0.0.1:4000 .harness/replay.sh F075
+
+## Session 97 - F066 (coder), 2026-12-05
+Re-verification only (P018 rewording): no product code change. red --skip; 2 verify cmds exit 0; replay 1/1 against a testuser build; self-probe recorded (username variants, read-only dest, stale output). No contract. Nothing submitted to Buttondown. Replay on the default dev server fails by design (real username).

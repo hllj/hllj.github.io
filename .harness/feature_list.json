@@ -2560,7 +2560,7 @@
         "author"
       ],
       "passes": false,
-      "status": "todo",
+      "status": "claimed",
       "source": "proposal:P014",
       "attempts": [
         {
@@ -2598,9 +2598,25 @@
           "at": "2026-12-05T08:57:02Z",
           "event": "pass",
           "note": ""
+        },
+        {
+          "at": "2026-12-05T14:57:08Z",
+          "event": "red-skip",
+          "note": "behaviour already implemented (F075 moved the form); F066 reopened only because P018 reworded it"
+        },
+        {
+          "at": "2026-12-05T14:58:01Z",
+          "event": "probe",
+          "note": "bad_input=ran failure_midway=ran edge_data=ran real_environment=ran",
+          "spec": "c02d70078bd891957a39b5216af74a96009b6a7d82cd2f49a928f89f69fe1b9c"
+        },
+        {
+          "at": "2026-12-05T14:58:01Z",
+          "event": "claim",
+          "note": ""
         }
       ],
-      "updated_at": "2026-12-05T08:57:02Z"
+      "updated_at": "2026-12-05T14:58:01Z"
     },
     {
       "category": "functional",
