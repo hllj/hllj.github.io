@@ -1,0 +1,14 @@
+{% assign bd_user = site.subscribe.buttondown_username | strip %}
+{% if bd_user != "" %}
+<div class="site-subscribe">
+  <section class="site-subscribe__band" aria-labelledby="site-subscribe-title">
+    <h2 class="site-subscribe__title" id="site-subscribe-title"><label for="site-bd-email">Get new posts by email</label></h2>
+    <form class="site-subscribe__form" action="https://buttondown.com/api/emails/embed-subscribe/{{ bd_user | escape }}" method="post" target="popupwindow">
+      <input type="email" name="email" id="site-bd-email" class="site-subscribe__input" placeholder="you@example.com" required autocomplete="email" autocapitalize="off">
+      <input type="hidden" value="1" name="embed">
+      <button type="submit" class="site-subscribe__btn">Subscribe</button>
+    </form>
+    <p class="site-subscribe__note">No spam. Unsubscribe anytime.</p>
+  </section>
+</div>
+{% endif %}

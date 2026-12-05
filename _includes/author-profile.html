@@ -31,19 +31,6 @@
   <div class="author__urls-wrapper">
     <button type="button" class="btn btn--inverse" aria-expanded="false" aria-controls="author-urls">{{ site.data.ui-text[site.locale].follow_label | remove: ":" | default: "Follow" }}</button>
     <ul class="author__urls social-icons" id="author-urls">
-      {% assign bd_user = site.subscribe.buttondown_username | strip %}
-      {% if bd_user != "" %}
-        <li class="author__subscribe">
-          <form class="subscribe-form" action="https://buttondown.com/api/emails/embed-subscribe/{{ bd_user }}" method="post" target="popupwindow">
-            <label for="bd-email" class="subscribe-form__label">Get new posts by email</label>
-            <input type="email" name="email" id="bd-email" class="subscribe-form__input" placeholder="you@example.com" required autocomplete="email" autocapitalize="off">
-            <input type="hidden" value="1" name="embed">
-            <button type="submit" class="subscribe-form__btn">Subscribe</button>
-            <p class="subscribe-form__note">No spam. Unsubscribe anytime.</p>
-          </form>
-        </li>
-      {% endif %}
-
       {% if author.location %}
         <li class="author__location" itemprop="homeLocation" itemscope itemtype="https://schema.org/Place">
           <i class="fas fa-fw fa-map-marker-alt" aria-hidden="true"></i> <span itemprop="name">{{ author.location }}</span>

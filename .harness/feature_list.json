@@ -3316,8 +3316,27 @@
         "author"
       ],
       "passes": false,
-      "status": "todo",
-      "source": "proposal:P018"
+      "status": "claimed",
+      "source": "proposal:P018",
+      "attempts": [
+        {
+          "at": "2026-12-05T09:31:26Z",
+          "event": "red",
+          "note": "[0] bash .harness/build.sh; [1] python3 -c \"import glob,re;ps=[(p,open(p,encoding='utf-8').read()) for p in glob.glob('_site/**/*.html',recursive=True)];ps=[(p,h) for p,h in ps if re.search(r'id=.footer.',h)];assert len(ps)>5;bad=[p for p,h in ps if not (h.count('embed-subscribe/van_hop3499')==1 and"
+        },
+        {
+          "at": "2026-12-05T09:36:03Z",
+          "event": "probe",
+          "note": "bad_input=ran failure_midway=ran edge_data=ran real_environment=ran",
+          "spec": "3d66bf4166c244594afa938ad9f2acc0a3bf9d8263817701b5f3d2cb082ddda5"
+        },
+        {
+          "at": "2026-12-05T09:36:03Z",
+          "event": "claim",
+          "note": ""
+        }
+      ],
+      "updated_at": "2026-12-05T09:36:03Z"
     }
   ]
 }

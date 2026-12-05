@@ -33,12 +33,7 @@ $(document).ready(function() {
     $(".author__urls").toggleClass("is--visible", open);
     followBtn.toggleClass("open", open);
     followBtn.attr("aria-expanded", open ? "true" : "false");
-    if (open) {
-      var input = $(".author__urls .subscribe-form__input").filter(":visible").first();
-      if (input.length) {
-        input.trigger("focus");
-      }
-    } else if (refocus) {
+    if (!open && refocus) {
       followBtn.first().trigger("focus");
     }
   };

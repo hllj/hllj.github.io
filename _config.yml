@@ -300,7 +300,7 @@ defaults:
       comments: true
       share: true
 
-# Email subscribe form in the author card's Follow dropdown (Buttondown).
-# Set to your Buttondown username to show the form; leave empty to hide it.
+# Email subscribe block above the site footer on every page (Buttondown).
+# Set to your Buttondown username to show the block; leave empty ("") to hide it.
 subscribe:
   buttondown_username: "van_hop3499"

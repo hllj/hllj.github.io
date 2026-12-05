@@ -177,3 +177,9 @@ Headless Chrome via CDP: 20/20 posts exactly one box, box width = text column at
 Coverage unavailable (exit 4, no runner). No contract. Not covered: real Buttondown response, other browsers.
 Out of scope (pre-existing, same width with box hidden): at 375px CNN-Architecture-Part-2 and SVM-Introduction-Part-1..3 overflow horizontally (388-512px). Dark-mode prev/next dates look faint (not part of this box).
 Replay by hand: BASE_URL=http://127.0.0.1:4000 .harness/replay.sh F073
+
+## Session 96 - F075 (coder), 2026-12-05
+One subscribe band: _includes/site-subscribe.html, included in default.html before #footer (input id site-bd-email, styles at end of _post-ux.scss). Removed the author-card form, post-subscribe include and their CSS; dropped the Follow input-focus code in _main.js (main.min.js rebuilt); updated _config.yml comment and docs/subscribers.md.
+Interpretation: "page content area" = #main content box (max 1280, 1em padding), spanning sidebar column + content.
+Verified: RED first; 4 verify cmds exit 0; replay F075 3/3, F074 3/3, F066 1/1 against a testuser build (F066 fails on the default server by design); F066/F071/F074 verify ok. Headless Chrome CDP 320-1600 on 11 pages (alignment, one block, row/stack, 44px controls, no autofocus), light/dark contrast, Tab focus rings, label click, validation, intercepted submit (nothing sent), Follow dropdown + Escape, print, no-JS, TOC same as HEAD build apart from the starting offset (sidebar is shorter). Self-probe recorded. No contract.
+Known: search overlay shows the band under search results (it is on every page with the footer). F066 still todo (reworded by P018); needs its own claim.

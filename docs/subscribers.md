@@ -16,7 +16,7 @@ subscribe:
   buttondown_username: "your-username"
 ```
 
-Leave it empty (`""`) to hide the form. Rebuild the site (`bash .harness/build.sh` locally, or push to deploy). The form appears at the top of the author sidebar.
+Leave it empty (`""`) to hide it. Rebuild the site (`bash .harness/build.sh` locally, or push to deploy). The form appears just above the site footer on every page.
 
 ## 3. Get the subscriber list
 

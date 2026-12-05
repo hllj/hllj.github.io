@@ -836,7 +836,7 @@ html[data-theme="dark"] :where(a, button, input, select, textarea, summary, [tab
   .skip-links, .masthead, .masthead__inner-wrap, .reading-progress, .back-to-top,
   .post-breadcrumbs, .toc, .sidebar__right, .page__share, .post-nav, .pagination,
   .page__comments, .page__related, .page__footer, .page__taxonomy, footer.page__meta,
-  .code-copy, .copy-btn, .lightbox, .sidebar, .author__avatar, .page__footer-follow, .post-subscribe {
+  .code-copy, .copy-btn, .lightbox, .sidebar, .author__avatar, .page__footer-follow, .site-subscribe {
     display: none !important;
   }
   html, body { background: #fff !important; color: #000 !important; font-size: 12pt; }
@@ -998,60 +998,13 @@ html[data-theme="dark"] .home__all-posts a, :root.dark .home__all-posts a { back
   @include breakpoint($x-large) { padding-right: 0; }
 }
 
-/* F066/F068/F072: Buttondown subscribe card (Follow dropdown below 1024px, always shown above it) */
-.author__subscribe { grid-column: 1 / -1; min-width: 0; max-width: 100%; }
-/* the theme sets white-space: nowrap on author list items; the card text must wrap */
-.sidebar .author__urls li.author__subscribe {
-  display: block;
-  white-space: normal;
-  box-sizing: border-box;
-  margin: 0 0 12px;
-  padding: 10px;
-  border: 1px solid #d0d7de;
-  border-radius: 8px;
-  background: #fff;
-  cursor: auto;
-}
-/* the theme gives every form its own grey background and padding: reset, the li is the card */
-.author__subscribe .subscribe-form { display: flex; flex-direction: column; gap: 6px; min-width: 0; margin: 0; padding: 0; background: transparent; }
-.author__subscribe .subscribe-form__label { margin: 0; font-size: 0.85rem; font-weight: 700; line-height: 1.3; color: #1f2933; }
-.author__subscribe .subscribe-form__input,
-.author__urls-wrapper .author__subscribe .subscribe-form button.subscribe-form__btn {
-  display: block;
-  align-self: stretch;
-  box-sizing: border-box;
-  width: 100%;
-  min-width: 0;
-  min-height: 40px;
-  margin: 0;
-  font-family: inherit;
-  font-size: 0.85rem;
-  border-radius: 4px;
-}
-.author__subscribe .subscribe-form__input { padding: 4px 8px; border: 1px solid #767676; background: #fff; color: #1f2933; }
-.author__subscribe .subscribe-form__input::placeholder { color: #565e66; opacity: 1; }
-.author__subscribe .subscribe-form__btn { padding: 4px 10px; font-weight: 700; border: 0; background: #1c55c4; color: #fff; cursor: pointer; }
-.author__subscribe .subscribe-form__btn:hover { background: #164aa8; }
-.author__subscribe .subscribe-form__note { margin: 0; font-size: 0.75rem; line-height: 1.35; color: #565e66; }
-.author__subscribe .subscribe-form__input:focus-visible,
-.author__subscribe .subscribe-form__btn:focus-visible { outline: 2px solid #1c55c4; outline-offset: 2px; }
-
-/* F072: below 1024px the dropdown has a fixed width that always fits the viewport */
+/* F072: below 1024px the Follow dropdown has a fixed width that always fits the viewport */
 @media (max-width: 1023px) {
   .sidebar .author__urls { box-sizing: border-box; width: 16rem; max-width: calc(100vw - 2rem); }
 }
 
 /* brand icons that are near-black in the theme would vanish on the dark background */
 html[data-theme="dark"] .sidebar .author__urls :is(.fa-map-marker-alt, .fa-github, .fa-envelope-square) { color: #c9d1d9; }
-html[data-theme="dark"] .sidebar .author__urls li.author__subscribe { background: #161b22; border-color: #3d444d; }
-html[data-theme="dark"] .author__subscribe .subscribe-form__label { color: #e6edf3; }
-html[data-theme="dark"] .author__subscribe .subscribe-form__note { color: #9ba7b4; }
-html[data-theme="dark"] .author__subscribe .subscribe-form__input { background: #0d1117; color: #e6edf3; border-color: #6e7681; }
-html[data-theme="dark"] .author__subscribe .subscribe-form__input::placeholder { color: #8b96a3; }
-html[data-theme="dark"] .author__subscribe .subscribe-form__input:focus-visible,
-html[data-theme="dark"] .author__subscribe .subscribe-form__btn:focus-visible { outline-color: #79b8ff; }
-html[data-theme="dark"] .author__subscribe .subscribe-form__btn { background: #2a65cc; color: #fff; }
-html[data-theme="dark"] .author__subscribe .subscribe-form__btn:hover { background: #1c55c4; }
 html[data-theme="dark"] .sidebar .author__urls-wrapper button.btn { background: #21262d; border: 1px solid #6e7681; color: #e6edf3; }
 @media (max-width: 1023px) {
   html[data-theme="dark"] .sidebar .author__urls { background: #161b22; border-color: #3d444d; }
@@ -1059,30 +1012,33 @@ html[data-theme="dark"] .sidebar .author__urls-wrapper button.btn { background: 
   html[data-theme="dark"] .sidebar .author__urls::after { border-color: #161b22 transparent; }
 }
 
-/* F073: subscribe box after the post content */
-.subscribe-clear { clear: both; }
-.post-subscribe { box-sizing: border-box; width: 100%; min-width: 0; margin: 24px 0; padding: 16px; border: 1px solid #d0d7de; border-radius: 8px; background: #fff; }
-/* reset the theme's grey form box */
-.post-subscribe__form { margin: 0; padding: 0; background: transparent; }
-.post-subscribe .post-subscribe__title { margin: 0 0 10px; padding: 0; border: 0; font-size: 1.1rem; line-height: 1.3; color: #1f2933; }
-.post-subscribe__title label { margin: 0; color: inherit; }
-.post-subscribe__row { display: flex; flex-wrap: wrap; gap: 8px; }
-.post-subscribe__input,
-.post-subscribe .post-subscribe__btn { box-sizing: border-box; min-height: 40px; margin: 0; border-radius: 4px; font-size: 0.9rem; }
-.post-subscribe .post-subscribe__input { flex: 1 1 14rem; width: auto; min-width: 0; padding: 4px 8px; border: 1px solid #767676; background: #fff; color: #1f2933; }
-.post-subscribe__input::placeholder { color: #565e66; opacity: 1; }
-.post-subscribe .post-subscribe__btn { flex: 1 0 auto; max-width: 100%; padding: 4px 18px; border: 0; background: #1c55c4; color: #fff; font-weight: 700; cursor: pointer; }
-.post-subscribe .post-subscribe__btn:hover { background: #164aa8; }
-@media (min-width: 600px) { .post-subscribe .post-subscribe__btn { flex-grow: 0; } }
-.post-subscribe .post-subscribe__note { margin: 8px 0 0; font-size: 0.8rem; line-height: 1.35; color: #565e66; }
-.post-subscribe .post-subscribe__input:focus-visible,
-.post-subscribe .post-subscribe__btn:focus-visible { outline: 2px solid #1c55c4; outline-offset: 2px; }
-html[data-theme="dark"] .post-subscribe { background: #161b22; border-color: #3d444d; }
-html[data-theme="dark"] .post-subscribe .post-subscribe__title { color: #e6edf3; }
-html[data-theme="dark"] .post-subscribe .post-subscribe__note { color: #9ba7b4; }
-html[data-theme="dark"] .post-subscribe .post-subscribe__input { background: #0d1117; color: #e6edf3; border-color: #6e7681; }
-html[data-theme="dark"] .post-subscribe__input::placeholder { color: #8b96a3; }
-html[data-theme="dark"] .post-subscribe .post-subscribe__input:focus-visible,
-html[data-theme="dark"] .post-subscribe .post-subscribe__btn:focus-visible { outline-color: #79b8ff; }
-html[data-theme="dark"] .post-subscribe .post-subscribe__btn { background: #2a65cc; color: #fff; }
-html[data-theme="dark"] .post-subscribe .post-subscribe__btn:hover { background: #1c55c4; }
+/* F075: subscribe band above the site footer; the wrapper mirrors #main so the edges line up */
+.site-subscribe { clear: both; box-sizing: border-box; width: 100%; margin: 2em auto 0; padding: 0 1em; font-family: $sans-serif; }
+@include breakpoint($x-large) { .site-subscribe { max-width: $max-width; } }
+.site-subscribe__band { box-sizing: border-box; min-width: 0; padding: 28px 16px; text-align: center; border: 1px solid #b6c6e3; border-radius: 12px; background: #e4ecfa; }
+.site-subscribe .site-subscribe__title { margin: 0 0 14px; padding: 0; border: 0; font-size: 1.25rem; line-height: 1.3; color: #1f2933; }
+.site-subscribe__title label { margin: 0; color: inherit; font: inherit; cursor: pointer; }
+.site-subscribe__form { display: flex; flex-direction: column; gap: 8px; max-width: 34rem; margin: 0 auto; padding: 0; background: transparent; }
+.site-subscribe__input,
+.site-subscribe .site-subscribe__btn { box-sizing: border-box; min-height: 44px; margin: 0; border-radius: 6px; font-family: inherit; font-size: 0.95rem; }
+.site-subscribe .site-subscribe__input { width: 100%; min-width: 0; padding: 6px 12px; border: 1px solid #6b7280; background: #fff; color: #1f2933; }
+.site-subscribe__input::placeholder { color: #565e66; opacity: 1; }
+.site-subscribe .site-subscribe__btn { padding: 6px 24px; border: 0; background: #1c55c4; color: #fff; font-weight: 700; cursor: pointer; }
+.site-subscribe .site-subscribe__btn:hover { background: #164aa8; }
+@media (min-width: 600px) {
+  .site-subscribe__form { flex-direction: row; }
+  .site-subscribe .site-subscribe__input { flex: 1 1 0; }
+  .site-subscribe .site-subscribe__btn { flex: 0 0 auto; }
+}
+.site-subscribe .site-subscribe__note { margin: 12px 0 0; font-size: 0.8rem; line-height: 1.35; color: #4a5560; }
+.site-subscribe .site-subscribe__input:focus-visible,
+.site-subscribe .site-subscribe__btn:focus-visible { outline: 2px solid #1c55c4; outline-offset: 2px; }
+html[data-theme="dark"] .site-subscribe__band { background: #17202f; border-color: #3b4a66; }
+html[data-theme="dark"] .site-subscribe .site-subscribe__title { color: #e6edf3; }
+html[data-theme="dark"] .site-subscribe .site-subscribe__note { color: #a9b4c2; }
+html[data-theme="dark"] .site-subscribe .site-subscribe__input { background: #0d1117; color: #e6edf3; border-color: #6e7681; }
+html[data-theme="dark"] .site-subscribe__input::placeholder { color: #8b96a3; }
+html[data-theme="dark"] .site-subscribe .site-subscribe__input:focus-visible,
+html[data-theme="dark"] .site-subscribe .site-subscribe__btn:focus-visible { outline-color: #79b8ff; }
+html[data-theme="dark"] .site-subscribe .site-subscribe__btn { background: #2a65cc; color: #fff; }
+html[data-theme="dark"] .site-subscribe .site-subscribe__btn:hover { background: #1c55c4; }
