@@ -164,3 +164,9 @@ Ran: init ok; build; `BASE_URL=http://127.0.0.1:4000 .harness/replay.sh F072` 2/
 Coverage unavailable (exit 4, no runner). No contract.
 Not covered: real Buttondown response; browsers other than Chrome. Native validation rejects non-ASCII local parts (e.g. "Üser@..."), browser behaviour.
 Replay by hand: BASE_URL=http://127.0.0.1:4000 .harness/replay.sh F072
+
+## Session 95 - F073 (coder), 2026-12-05
+Added _includes/post-subscribe.html (config-gated, input id post-bd-email), included in single.html after .page__content only for page.collection == "posts"; styles at end of _post-ux.scss, hidden in print.
+Gotcha: .page__content floats left, so a clearing element swallows its own margin-top; an empty .subscribe-clear div precedes the box.
+Verified: 6 verify cmds exit 0, replay 1/1 (F072 2/2; F066/F068/F071/F072 verify ok), headless Chrome (CDP) 320-1280 light/dark, labels, Follow focus, validation, intercepted submit (nothing sent), print, no-JS, all 20 posts. Self-probe recorded. No contract.
+Known (pre-existing, outside description): at 375px CNN-Architecture-Part-2 and SVM-Introduction-Part-1..3 overflow horizontally with or without the box.
