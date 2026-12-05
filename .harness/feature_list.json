@@ -2521,15 +2521,14 @@
       "category": "functional",
       "priority": 66,
       "id": "F066",
-      "description": "Author card contains a Buttondown email subscribe form (label, email input, Subscribe button; POST to https://buttondown.com/api/emails/embed-subscribe/<username>) placed above the existing social links. The username comes from the single config value subscribe.buttondown_username in _config.yml; if it is empty, no form is rendered and only the social links show. Layout on desktop and mobile is defined by F072; the box after post content is defined by F073.",
+      "description": "The Buttondown subscribe form (email input, Subscribe button; POST to https://buttondown.com/api/emails/embed-subscribe/<username>) takes its username from the single config value subscribe.buttondown_username in _config.yml; if it is empty, no form is rendered and the author social links still show. Placement and design are defined by F075.",
       "steps": [
-        "Build with .harness/tmp/subscribe-test.yml (username testuser) and open a post: the author card form is above the social links and its action contains /api/emails/embed-subscribe/testuser",
-        "Build with an override config that sets subscribe.buttondown_username to an empty string: no subscribe form on the post, and the social links still show",
-        "The blog index has no subscribe form outside the author card"
+        "Build with .harness/tmp/subscribe-test.yml (username testuser) and open a post: the one subscribe form is above the footer and its action contains /api/emails/embed-subscribe/testuser",
+        "Build with an override config that sets subscribe.buttondown_username to an empty string: no subscribe form on the post, and the social links still show"
       ],
       "verify": [
-        "cd /Users/hllj/hllj.github.io && bundle exec jekyll build --quiet --config _config.yml,.harness/tmp/subscribe-test.yml --destination /private/tmp/hllj_sub_on && python3 -c \"import sys;h=open('/private/tmp/hllj_sub_on/blog/pi-bench-harness-iterations/index.html').read();i=h.find('embed-subscribe/testuser');sys.exit(0 if i>0 and 'type=\\\"email\\\"' in h and h.find('fa-twitter',i)>i else 1)\"",
-        "cd /Users/hllj/hllj.github.io && printf 'subscribe:\\n  buttondown_username: \"\"\\n' > /private/tmp/hllj_sub_empty.yml && bundle exec jekyll build --quiet --config _config.yml,/private/tmp/hllj_sub_empty.yml --destination /private/tmp/hllj_sub_empty && ! grep -q 'embed-subscribe' /private/tmp/hllj_sub_empty/blog/pi-bench-harness-iterations/index.html"
+        "cd /Users/hllj/hllj.github.io && bundle exec jekyll build --quiet --config _config.yml,.harness/tmp/subscribe-test.yml --destination /private/tmp/hllj_sub_on && python3 -c \"import re;h=open('/private/tmp/hllj_sub_on/blog/pi-bench-harness-iterations/index.html',encoding='utf-8').read();assert h.count('embed-subscribe/testuser')==1 and h.index('embed-subscribe/testuser')<re.search(r'id=.footer.',h).start()\"",
+        "cd /Users/hllj/hllj.github.io && printf 'subscribe:\\n  buttondown_username: \"\"\\n' > /private/tmp/hllj_sub_empty.yml && bundle exec jekyll build --quiet --config _config.yml,/private/tmp/hllj_sub_empty.yml --destination /private/tmp/hllj_sub_empty && ! grep -q 'embed-subscribe' /private/tmp/hllj_sub_empty/blog/pi-bench-harness-iterations/index.html && grep -q 'author__urls' /private/tmp/hllj_sub_empty/blog/pi-bench-harness-iterations/index.html"
       ],
       "examples": [
         {
@@ -2552,13 +2551,16 @@
           }
         }
       ],
-      "depends_on": [],
-      "tags": [
-        "author",
-        "subscribe"
+      "depends_on": [
+        "F075"
       ],
-      "passes": true,
-      "status": "passing",
+      "tags": [
+        "subscribe",
+        "footer",
+        "author"
+      ],
+      "passes": false,
+      "status": "todo",
       "source": "proposal:P014",
       "attempts": [
         {
@@ -2692,7 +2694,8 @@
           "note": ""
         }
       ],
-      "notes": "At >=1024px the Subscribe button is display:none (theme rule '.author__urls-wrapper button{display:none}' @min-width:64em hides it); input shows without a button. Fix: scope that rule to the Follow toggle or add display:inline-block for .author__subscribe .subscribe-form__btn. Mobile 375 OK (button 108px, no overflow, contrast AA in light/dark); focus ring CSS present but not verifiable in hidden pane."
+      "notes": "At >=1024px the Subscribe button is display:none (theme rule '.author__urls-wrapper button{display:none}' @min-width:64em hides it); input shows without a button. Fix: scope that rule to the Follow toggle or add display:inline-block for .author__subscribe .subscribe-form__btn. Mobile 375 OK (button 108px, no overflow, contrast AA in light/dark); focus ring CSS present but not verifiable in hidden pane.",
+      "dropped": true
     },
     {
       "category": "functional",
@@ -2997,7 +3000,8 @@
           "note": ""
         }
       ],
-      "answer": "A: create _pages/about.md with permalink /about/ and the author sidebar, not added to the top menu. Content: copy the self-introduction from the home page."
+      "answer": "A: create _pages/about.md with permalink /about/ and the author sidebar, not added to the top menu. Content: copy the self-introduction from the home page.",
+      "dropped": true
     },
     {
       "category": "functional",
@@ -3084,7 +3088,8 @@
           "note": ""
         }
       ],
-      "updated_at": "2026-12-05T09:28:02Z"
+      "updated_at": "2026-12-05T09:28:02Z",
+      "dropped": true
     },
     {
       "category": "functional",
@@ -3210,6 +3215,109 @@
         }
       ],
       "updated_at": "2026-12-05T09:09:18Z"
+    },
+    {
+      "category": "style",
+      "priority": 75,
+      "id": "F075",
+      "description": "The email subscribe section is a single redesigned block (class site-subscribe) just above the site footer on every page that has the footer. It replaces both the form in the author card and the box after post content. It is a bordered, rounded, lightly tinted band as wide as the page content area, with centred content: heading 'Get new posts by email', email input and 'Subscribe' button on one row (stacked on narrow screens), and the note 'No spam. Unsubscribe anytime.'. It posts to Buttondown in a new tab using subscribe.buttondown_username, and is not rendered when that value is empty. The author card keeps only location and social links: no Follow button at 1024px and above, and a Follow dropdown with the links below 1024px.",
+      "steps": [
+        "Open /, /page2/, /blog/, /categories/, /about/, a post and the 404 page: exactly one subscribe block, after all page content (after related posts on a post) and directly above the footer",
+        "No subscribe form or empty card in the sidebar, and no box between the post text and the share buttons",
+        "At 375, 768, 1024, 1280 and 1600px, light and dark: the block lines up with the page content, does not overlap the sidebar or footer, no horizontal scroll, including with a very long email address",
+        "Input and button share one row where there is room and stack at 375px, each at least 40px high; text, placeholder, button and focus rings meet AA contrast",
+        "Clicking the heading label focuses the input; empty value or 'abc' blocked by browser validation; valid submit targets Buttondown in a new tab (do not submit a real address in tests)",
+        "Loading a page does not focus the input or scroll to the block",
+        "At 1024px and above the author card shows the links with no Follow button; below 1024px Follow opens a dropdown with links only, aria-expanded stays in sync, Escape closes it and returns focus to Follow",
+        "Print preview does not show the block",
+        "At 1280px a post's table of contents behaves as before",
+        "Build with an empty subscribe.buttondown_username: no block, border or leftover spacing on any page; sidebar links still show",
+        "Include the block from _layouts/default.html before #footer; remove the form from _includes/author-profile.html, the post-subscribe include from _layouts/single.html and unused styles; update the comment in _config.yml"
+      ],
+      "verify": [
+        "bash .harness/build.sh",
+        "python3 -c \"import glob,re;ps=[(p,open(p,encoding='utf-8').read()) for p in glob.glob('_site/**/*.html',recursive=True)];ps=[(p,h) for p,h in ps if re.search(r'id=.footer.',h)];assert len(ps)>5;bad=[p for p,h in ps if not (h.count('embed-subscribe/van_hop3499')==1 and 'site-subscribe' in h and h.index('site-subscribe')<h.index('embed-subscribe/van_hop3499')<re.search(r'id=.footer.',h).start() and 'author__subscribe' not in h and 'post-subscribe' not in h)];assert not bad,bad\"",
+        "python3 -c \"h=open('_site/blog/pi-bench-harness-iterations/index.html',encoding='utf-8').read();assert h.index('page__related')<h.index('site-subscribe');s=h[h.index('site-subscribe'):];assert all(x in s for x in ['Get new posts by email','Subscribe','No spam. Unsubscribe anytime.'])\"",
+        "printf 'subscribe:\\n  buttondown_username: \"\"\\n' > /private/tmp/hllj_sub_off.yml && bundle exec jekyll build --quiet --config _config.yml,/private/tmp/hllj_sub_off.yml --destination /private/tmp/hllj_sub_off && ! grep -Eq 'site-subscribe|embed-subscribe' /private/tmp/hllj_sub_off/index.html /private/tmp/hllj_sub_off/about/index.html /private/tmp/hllj_sub_off/blog/pi-bench-harness-iterations/index.html"
+      ],
+      "examples": [
+        {
+          "id": "EX080",
+          "name": "post shows the subscribe block above the footer",
+          "confirmed_by": "user",
+          "input": {
+            "method": "GET",
+            "path": "/blog/pi-bench-harness-iterations/",
+            "headers": {},
+            "query": {},
+            "body": {}
+          },
+          "expect": {
+            "status": 200,
+            "body": "site-subscribe[\\s\\S]*Get new posts by email[\\s\\S]*embed-subscribe/van_hop3499[\\s\\S]*No spam\\. Unsubscribe anytime\\.[\\s\\S]*id=.footer."
+          },
+          "assertions": {
+            "status": "exact",
+            "body": "regex"
+          }
+        },
+        {
+          "id": "EX081",
+          "name": "about page form posts to Buttondown above the footer",
+          "input": {
+            "method": "GET",
+            "path": "/about/",
+            "headers": {},
+            "query": {},
+            "body": {}
+          },
+          "expect": {
+            "status": 200,
+            "body": "site-subscribe[\\s\\S]*https://buttondown\\.com/api/emails/embed-subscribe/van_hop3499[\\s\\S]*id=.footer."
+          },
+          "assertions": {
+            "status": "exact",
+            "body": "regex"
+          }
+        },
+        {
+          "id": "EX082",
+          "name": "post has only one subscribe form",
+          "confirmed_by": "user",
+          "input": {
+            "method": "GET",
+            "path": "/blog/pi-bench-harness-iterations/",
+            "headers": {},
+            "query": {},
+            "body": {}
+          },
+          "expect": {
+            "status": 200,
+            "body": "^(?![\\s\\S]*(post-subscribe|author__subscribe))(?![\\s\\S]*embed-subscribe[\\s\\S]*embed-subscribe)[\\s\\S]*site-subscribe[\\s\\S]*$"
+          },
+          "assertions": {
+            "status": "exact",
+            "body": "regex"
+          }
+        }
+      ],
+      "assumptions": [
+        "The block appears on every page with the footer, including 404, with no per-page opt-out",
+        "It is always in the page flow: no popup, sticky bar, dismiss button or remembered state",
+        "Submitting opens Buttondown in a new tab; no success message on the blog",
+        "The block is left out of printed pages",
+        "The footer and the set of sidebar links are unchanged",
+        "With no Buttondown username, desktop still has no Follow button"
+      ],
+      "depends_on": [],
+      "tags": [
+        "subscribe",
+        "footer",
+        "author"
+      ],
+      "passes": false,
+      "status": "todo",
+      "source": "proposal:P018"
     }
   ]
 }

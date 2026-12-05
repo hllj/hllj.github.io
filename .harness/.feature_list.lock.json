@@ -2521,15 +2521,14 @@
       "category": "functional",
       "priority": 66,
       "id": "F066",
-      "description": "Author card contains a Buttondown email subscribe form (label, email input, Subscribe button; POST to https://buttondown.com/api/emails/embed-subscribe/<username>) placed above the existing social links. The username comes from the single config value subscribe.buttondown_username in _config.yml; if it is empty, no form is rendered and only the social links show. Layout on desktop and mobile is defined by F072; the box after post content is defined by F073.",
+      "description": "The Buttondown subscribe form (email input, Subscribe button; POST to https://buttondown.com/api/emails/embed-subscribe/<username>) takes its username from the single config value subscribe.buttondown_username in _config.yml; if it is empty, no form is rendered and the author social links still show. Placement and design are defined by F075.",
       "steps": [
-        "Build with .harness/tmp/subscribe-test.yml (username testuser) and open a post: the author card form is above the social links and its action contains /api/emails/embed-subscribe/testuser",
-        "Build with an override config that sets subscribe.buttondown_username to an empty string: no subscribe form on the post, and the social links still show",
-        "The blog index has no subscribe form outside the author card"
+        "Build with .harness/tmp/subscribe-test.yml (username testuser) and open a post: the one subscribe form is above the footer and its action contains /api/emails/embed-subscribe/testuser",
+        "Build with an override config that sets subscribe.buttondown_username to an empty string: no subscribe form on the post, and the social links still show"
       ],
       "verify": [
-        "cd /Users/hllj/hllj.github.io && bundle exec jekyll build --quiet --config _config.yml,.harness/tmp/subscribe-test.yml --destination /private/tmp/hllj_sub_on && python3 -c \"import sys;h=open('/private/tmp/hllj_sub_on/blog/pi-bench-harness-iterations/index.html').read();i=h.find('embed-subscribe/testuser');sys.exit(0 if i>0 and 'type=\\\"email\\\"' in h and h.find('fa-twitter',i)>i else 1)\"",
-        "cd /Users/hllj/hllj.github.io && printf 'subscribe:\\n  buttondown_username: \"\"\\n' > /private/tmp/hllj_sub_empty.yml && bundle exec jekyll build --quiet --config _config.yml,/private/tmp/hllj_sub_empty.yml --destination /private/tmp/hllj_sub_empty && ! grep -q 'embed-subscribe' /private/tmp/hllj_sub_empty/blog/pi-bench-harness-iterations/index.html"
+        "cd /Users/hllj/hllj.github.io && bundle exec jekyll build --quiet --config _config.yml,.harness/tmp/subscribe-test.yml --destination /private/tmp/hllj_sub_on && python3 -c \"import re;h=open('/private/tmp/hllj_sub_on/blog/pi-bench-harness-iterations/index.html',encoding='utf-8').read();assert h.count('embed-subscribe/testuser')==1 and h.index('embed-subscribe/testuser')<re.search(r'id=.footer.',h).start()\"",
+        "cd /Users/hllj/hllj.github.io && printf 'subscribe:\\n  buttondown_username: \"\"\\n' > /private/tmp/hllj_sub_empty.yml && bundle exec jekyll build --quiet --config _config.yml,/private/tmp/hllj_sub_empty.yml --destination /private/tmp/hllj_sub_empty && ! grep -q 'embed-subscribe' /private/tmp/hllj_sub_empty/blog/pi-bench-harness-iterations/index.html && grep -q 'author__urls' /private/tmp/hllj_sub_empty/blog/pi-bench-harness-iterations/index.html"
       ],
       "examples": [
         {
@@ -2552,13 +2551,16 @@
           }
         }
       ],
-      "depends_on": [],
-      "tags": [
-        "author",
-        "subscribe"
+      "depends_on": [
+        "F075"
       ],
-      "passes": true,
-      "status": "passing",
+      "tags": [
+        "subscribe",
+        "footer",
+        "author"
+      ],
+      "passes": false,
+      "status": "todo",
       "source": "proposal:P014",
       "attempts": [
         {
@@ -2692,7 +2694,8 @@
           "note": ""
         }
       ],
-      "notes": "At >=1024px the Subscribe button is display:none (theme rule '.author__urls-wrapper button{display:none}' @min-width:64em hides it); input shows without a button. Fix: scope that rule to the Follow toggle or add display:inline-block for .author__subscribe .subscribe-form__btn. Mobile 375 OK (button 108px, no overflow, contrast AA in light/dark); focus ring CSS present but not verifiable in hidden pane."
+      "notes": "At >=1024px the Subscribe button is display:none (theme rule '.author__urls-wrapper button{display:none}' @min-width:64em hides it); input shows without a button. Fix: scope that rule to the Follow toggle or add display:inline-block for .author__subscribe .subscribe-form__btn. Mobile 375 OK (button 108px, no overflow, contrast AA in light/dark); focus ring CSS present but not verifiable in hidden pane.",
+      "dropped": true
     },
     {
       "category": "functional",
@@ -2960,10 +2963,10 @@
         "subscribe",
         "style"
       ],
-      "passes": false,
-      "status": "todo",
+      "passes": true,
+      "status": "passing",
       "source": "proposal:P016",
-      "updated_at": "2026-12-05T08:59:04Z",
+      "updated_at": "2026-12-05T09:18:36Z",
       "attempts": [
         {
           "at": "2026-12-05T08:58:06Z",
@@ -2974,9 +2977,31 @@
           "at": "2026-12-05T08:59:04Z",
           "event": "answer",
           "note": "A: create _pages/about.md with permalink /about/ and the author sidebar, not added to the top menu. Content: copy the self-introduction from the home page."
+        },
+        {
+          "at": "2026-12-05T09:10:23Z",
+          "event": "red",
+          "note": "[0] bash .harness/build.sh; [1] python3 -c \"import re;h=open('_site/blog/pi-bench-harness-iterations/index.html').read();m=re.search(r'<ul class=.author__urls.*?</ul>',h,re.S);u=m.group(0) if m else '';assert u.count('embed-subscribe/van_hop3499')==1 and u.count('No spam. Unsubscribe anytime.')==1 a"
+        },
+        {
+          "at": "2026-12-05T09:13:56Z",
+          "event": "probe",
+          "note": "bad_input=ran failure_midway=ran edge_data=ran real_environment=ran",
+          "spec": "ba22680b5128851744ad11bdb07994222026210b1327157cc2d8fd81e6ab48b3"
+        },
+        {
+          "at": "2026-12-05T09:14:03Z",
+          "event": "claim",
+          "note": ""
+        },
+        {
+          "at": "2026-12-05T09:18:36Z",
+          "event": "pass",
+          "note": ""
         }
       ],
-      "answer": "A: create _pages/about.md with permalink /about/ and the author sidebar, not added to the top menu. Content: copy the self-introduction from the home page."
+      "answer": "A: create _pages/about.md with permalink /about/ and the author sidebar, not added to the top menu. Content: copy the self-introduction from the home page.",
+      "dropped": true
     },
     {
       "category": "functional",
@@ -3037,9 +3062,34 @@
         "subscribe",
         "post"
       ],
-      "passes": false,
-      "status": "todo",
-      "source": "proposal:P016"
+      "passes": true,
+      "status": "passing",
+      "source": "proposal:P016",
+      "attempts": [
+        {
+          "at": "2026-12-05T09:19:13Z",
+          "event": "red",
+          "note": "[0] bash .harness/build.sh; [1] python3 -c \"import re;h=open('_site/blog/pi-bench-harness-iterations/index.html').read();m=re.search(r'<ul class=.author__urls.*?</ul>',h,re.S);u=m.group(0) if m else '';r=h.replace(u,'');assert u.count('embed-subscribe/van_hop3499')==1 and h.count('embed-subscribe/va"
+        },
+        {
+          "at": "2026-12-05T09:24:43Z",
+          "event": "probe",
+          "note": "bad_input=ran failure_midway=ran edge_data=ran real_environment=ran",
+          "spec": "6cb39eef33c9ceea97c8642d2cee7bced9996a94ec5ca09756b0d76a36bfbee4"
+        },
+        {
+          "at": "2026-12-05T09:24:44Z",
+          "event": "claim",
+          "note": ""
+        },
+        {
+          "at": "2026-12-05T09:28:02Z",
+          "event": "pass",
+          "note": ""
+        }
+      ],
+      "updated_at": "2026-12-05T09:28:02Z",
+      "dropped": true
     },
     {
       "category": "functional",
@@ -3138,9 +3188,136 @@
         "home",
         "about"
       ],
+      "passes": true,
+      "status": "passing",
+      "source": "proposal:P017",
+      "attempts": [
+        {
+          "at": "2026-12-05T09:05:01Z",
+          "event": "red",
+          "note": "[0] bash .harness/build.sh; [1] python3 -c \"h=open('_site/about/index.html',encoding='utf-8').read();assert all(s in h for s in ['Mình là ai ?','Học tập và công việc','Về blog này','Mọi nội dung trong blog này','274002856_5357499457627483_4653595430961669494_n.jpeg','home_page_1.jp"
+        },
+        {
+          "at": "2026-12-05T09:06:29Z",
+          "event": "probe",
+          "note": "bad_input=ran failure_midway=not_applicable edge_data=ran real_environment=ran",
+          "spec": "479e49e614e9da0cf239e30c69cdef58978de9626601162dcd031680a91eb135"
+        },
+        {
+          "at": "2026-12-05T09:06:31Z",
+          "event": "claim",
+          "note": ""
+        },
+        {
+          "at": "2026-12-05T09:09:18Z",
+          "event": "pass",
+          "note": ""
+        }
+      ],
+      "updated_at": "2026-12-05T09:09:18Z"
+    },
+    {
+      "category": "style",
+      "priority": 75,
+      "id": "F075",
+      "description": "The email subscribe section is a single redesigned block (class site-subscribe) just above the site footer on every page that has the footer. It replaces both the form in the author card and the box after post content. It is a bordered, rounded, lightly tinted band as wide as the page content area, with centred content: heading 'Get new posts by email', email input and 'Subscribe' button on one row (stacked on narrow screens), and the note 'No spam. Unsubscribe anytime.'. It posts to Buttondown in a new tab using subscribe.buttondown_username, and is not rendered when that value is empty. The author card keeps only location and social links: no Follow button at 1024px and above, and a Follow dropdown with the links below 1024px.",
+      "steps": [
+        "Open /, /page2/, /blog/, /categories/, /about/, a post and the 404 page: exactly one subscribe block, after all page content (after related posts on a post) and directly above the footer",
+        "No subscribe form or empty card in the sidebar, and no box between the post text and the share buttons",
+        "At 375, 768, 1024, 1280 and 1600px, light and dark: the block lines up with the page content, does not overlap the sidebar or footer, no horizontal scroll, including with a very long email address",
+        "Input and button share one row where there is room and stack at 375px, each at least 40px high; text, placeholder, button and focus rings meet AA contrast",
+        "Clicking the heading label focuses the input; empty value or 'abc' blocked by browser validation; valid submit targets Buttondown in a new tab (do not submit a real address in tests)",
+        "Loading a page does not focus the input or scroll to the block",
+        "At 1024px and above the author card shows the links with no Follow button; below 1024px Follow opens a dropdown with links only, aria-expanded stays in sync, Escape closes it and returns focus to Follow",
+        "Print preview does not show the block",
+        "At 1280px a post's table of contents behaves as before",
+        "Build with an empty subscribe.buttondown_username: no block, border or leftover spacing on any page; sidebar links still show",
+        "Include the block from _layouts/default.html before #footer; remove the form from _includes/author-profile.html, the post-subscribe include from _layouts/single.html and unused styles; update the comment in _config.yml"
+      ],
+      "verify": [
+        "bash .harness/build.sh",
+        "python3 -c \"import glob,re;ps=[(p,open(p,encoding='utf-8').read()) for p in glob.glob('_site/**/*.html',recursive=True)];ps=[(p,h) for p,h in ps if re.search(r'id=.footer.',h)];assert len(ps)>5;bad=[p for p,h in ps if not (h.count('embed-subscribe/van_hop3499')==1 and 'site-subscribe' in h and h.index('site-subscribe')<h.index('embed-subscribe/van_hop3499')<re.search(r'id=.footer.',h).start() and 'author__subscribe' not in h and 'post-subscribe' not in h)];assert not bad,bad\"",
+        "python3 -c \"h=open('_site/blog/pi-bench-harness-iterations/index.html',encoding='utf-8').read();assert h.index('page__related')<h.index('site-subscribe');s=h[h.index('site-subscribe'):];assert all(x in s for x in ['Get new posts by email','Subscribe','No spam. Unsubscribe anytime.'])\"",
+        "printf 'subscribe:\\n  buttondown_username: \"\"\\n' > /private/tmp/hllj_sub_off.yml && bundle exec jekyll build --quiet --config _config.yml,/private/tmp/hllj_sub_off.yml --destination /private/tmp/hllj_sub_off && ! grep -Eq 'site-subscribe|embed-subscribe' /private/tmp/hllj_sub_off/index.html /private/tmp/hllj_sub_off/about/index.html /private/tmp/hllj_sub_off/blog/pi-bench-harness-iterations/index.html"
+      ],
+      "examples": [
+        {
+          "id": "EX080",
+          "name": "post shows the subscribe block above the footer",
+          "confirmed_by": "user",
+          "input": {
+            "method": "GET",
+            "path": "/blog/pi-bench-harness-iterations/",
+            "headers": {},
+            "query": {},
+            "body": {}
+          },
+          "expect": {
+            "status": 200,
+            "body": "site-subscribe[\\s\\S]*Get new posts by email[\\s\\S]*embed-subscribe/van_hop3499[\\s\\S]*No spam\\. Unsubscribe anytime\\.[\\s\\S]*id=.footer."
+          },
+          "assertions": {
+            "status": "exact",
+            "body": "regex"
+          }
+        },
+        {
+          "id": "EX081",
+          "name": "about page form posts to Buttondown above the footer",
+          "input": {
+            "method": "GET",
+            "path": "/about/",
+            "headers": {},
+            "query": {},
+            "body": {}
+          },
+          "expect": {
+            "status": 200,
+            "body": "site-subscribe[\\s\\S]*https://buttondown\\.com/api/emails/embed-subscribe/van_hop3499[\\s\\S]*id=.footer."
+          },
+          "assertions": {
+            "status": "exact",
+            "body": "regex"
+          }
+        },
+        {
+          "id": "EX082",
+          "name": "post has only one subscribe form",
+          "confirmed_by": "user",
+          "input": {
+            "method": "GET",
+            "path": "/blog/pi-bench-harness-iterations/",
+            "headers": {},
+            "query": {},
+            "body": {}
+          },
+          "expect": {
+            "status": 200,
+            "body": "^(?![\\s\\S]*(post-subscribe|author__subscribe))(?![\\s\\S]*embed-subscribe[\\s\\S]*embed-subscribe)[\\s\\S]*site-subscribe[\\s\\S]*$"
+          },
+          "assertions": {
+            "status": "exact",
+            "body": "regex"
+          }
+        }
+      ],
+      "assumptions": [
+        "The block appears on every page with the footer, including 404, with no per-page opt-out",
+        "It is always in the page flow: no popup, sticky bar, dismiss button or remembered state",
+        "Submitting opens Buttondown in a new tab; no success message on the blog",
+        "The block is left out of printed pages",
+        "The footer and the set of sidebar links are unchanged",
+        "With no Buttondown username, desktop still has no Follow button"
+      ],
+      "depends_on": [],
+      "tags": [
+        "subscribe",
+        "footer",
+        "author"
+      ],
       "passes": false,
       "status": "todo",
-      "source": "proposal:P017"
+      "source": "proposal:P018"
     }
   ]
 }
