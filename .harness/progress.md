@@ -158,3 +158,9 @@ Subscribe card redesign: note added to the form; location li has class author__l
 Verified: 4 verify cmds exit 0, replay 2/2, headless Chrome (CDP) at 320-1600 (sizes, overflow, focus/Escape, resize, TOC same as HEAD build, computed contrast light/dark, screenshots), username-blank build. No contract. Self-probe recorded. Form not submitted.
 Known (outside description): with JS disabled the mobile Follow dropdown cannot open (theme behaviour).
 Hints: F073 can reuse the form markup but ids (bd-email) must differ; theme _forms.scss gives every form a grey bg/padding, reset it. F063 verify[4] is a `git diff HEAD` check, fails only while uncommitted.
+
+## F072 Test report (tester, session 94): PASS
+Ran: init ok; build; `BASE_URL=http://127.0.0.1:4000 .harness/replay.sh F072` 2/2; 4 verify cmds exit 0. Headless Chrome via CDP on /, /about/, a post: 1024/1280/1600 no Follow button, bordered card, input = button width, 500-char email no overflow, location full row, gap >=12px, Email/RSS once; 320/375/768/1023 dropdown inside viewport, focus to input, Escape returns focus; resize across 1024 with dropdown open both ways clean; empty/spaces/abc/a@ blocked; valid submit intercepted before leaving the machine (POST to Buttondown, new tab, original page unchanged); light+dark contrast text >=5.4, focus rings >=3.0; TOC positions/active item match a ffc88908 baseline build; blank username build (27 pages) no form/card, links stay; no JS exceptions. F068/F071/F074 verify cmds and F074 replay checked.
+Coverage unavailable (exit 4, no runner). No contract.
+Not covered: real Buttondown response; browsers other than Chrome. Native validation rejects non-ASCII local parts (e.g. "Üser@..."), browser behaviour.
+Replay by hand: BASE_URL=http://127.0.0.1:4000 .harness/replay.sh F072

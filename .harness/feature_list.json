@@ -2960,10 +2960,10 @@
         "subscribe",
         "style"
       ],
-      "passes": false,
-      "status": "claimed",
+      "passes": true,
+      "status": "passing",
       "source": "proposal:P016",
-      "updated_at": "2026-12-05T09:14:03Z",
+      "updated_at": "2026-12-05T09:18:36Z",
       "attempts": [
         {
           "at": "2026-12-05T08:58:06Z",
@@ -2989,6 +2989,11 @@
         {
           "at": "2026-12-05T09:14:03Z",
           "event": "claim",
+          "note": ""
+        },
+        {
+          "at": "2026-12-05T09:18:36Z",
+          "event": "pass",
           "note": ""
         }
       ],
