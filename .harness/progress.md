@@ -152,3 +152,9 @@ Ran: init ok; fresh build; `BASE_URL=http://127.0.0.1:4000 .harness/replay.sh F0
 Regression: re-ran verify cmds of passing features; only F060 verify[3] exits 1 (git diff of author sidebar files since an old commit; F074 does not touch them).
 Notes, not failures: at 375/768 About sits in the hamburger menu; About shows "2 min read" under the title; dark 1280 author card (pale subscribe box, faint Follow) is the F072 issue, also on other pages.
 Replay by hand: BASE_URL=http://127.0.0.1:4000 .harness/replay.sh F074
+
+## Session 94 - F072 (coder), 2026-12-05
+Subscribe card redesign: note added to the form; location li has class author__location (replaces li:first-child grid rule); Follow button hidden >=1024; card border on li.author__subscribe; reset theme grey form bg (was the "light grey box" in dark); dark styles for card, dropdown, Follow button and near-black icons; fixed 16rem dropdown below 1024; _main.js never makes the author sidebar sticky (keeps previous TOC behaviour) and closes the dropdown when crossing to desktop; main.min.js rebuilt.
+Verified: 4 verify cmds exit 0, replay 2/2, headless Chrome (CDP) at 320-1600 (sizes, overflow, focus/Escape, resize, TOC same as HEAD build, computed contrast light/dark, screenshots), username-blank build. No contract. Self-probe recorded. Form not submitted.
+Known (outside description): with JS disabled the mobile Follow dropdown cannot open (theme behaviour).
+Hints: F073 can reuse the form markup but ids (bd-email) must differ; theme _forms.scss gives every form a grey bg/padding, reset it. F063 verify[4] is a `git diff HEAD` check, fails only while uncommitted.

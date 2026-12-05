@@ -534,7 +534,7 @@ html[data-theme="dark"] .post-breadcrumbs { color: #9ba7b4; }
 @media (min-width: 1024px) {
   .sidebar { opacity: 1; }
   .sidebar .author__urls { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4px; }
-  .sidebar .author__urls li:first-child { grid-column: 1 / -1; }
+  .sidebar .author__urls .author__location { grid-column: 1 / -1; }
 }
 @media (max-width: 1023px) {
   .sidebar {
@@ -819,10 +819,11 @@ html[data-theme="dark"] :where(a, button, input, select, textarea, summary, [tab
 .author__urls-wrapper button.btn { min-height: 40px; min-width: 40px; padding-top: 0; padding-bottom: 0; }
 .sidebar .author__urls-wrapper button.btn { min-height: 40px; min-width: 40px; }
 
-/* F053: compact, even author link rows on precise pointers; touch keeps 40px targets */
+/* F072: no Follow button on desktop (beats the .author__urls-wrapper .btn inline-flex rule above) */
 @media (min-width: 1024px) {
-  .sidebar .author__urls-wrapper button.btn { margin-bottom: 12px; }
+  .sidebar .author__urls-wrapper button.btn { display: none; }
 }
+/* F053: compact, even author link rows on precise pointers; touch keeps 40px targets */
 @media (hover: hover) and (pointer: fine) {
   .sidebar .author__urls li { display: flex; align-items: center; min-height: 26px; margin: 0; line-height: 1.3; }
   .sidebar .author__urls a { display: flex; align-items: center; min-height: 26px; min-width: 0; padding: 0; margin: 0; line-height: 1.3; }
@@ -997,25 +998,63 @@ html[data-theme="dark"] .home__all-posts a, :root.dark .home__all-posts a { back
   @include breakpoint($x-large) { padding-right: 0; }
 }
 
-/* F066: Buttondown subscribe form inside the Follow dropdown */
-.author__subscribe { grid-column: 1 / -1; }
-.subscribe-form { display: flex; flex-direction: column; gap: 4px; margin: 0 0 8px; }
-.subscribe-form__label { font-size: 0.8rem; color: #565e66; margin: 0; }
-.subscribe-form__input { width: 100%; box-sizing: border-box; min-height: 32px; padding: 4px 8px; font-size: 0.85rem; border: 1px solid #bbb; border-radius: 4px; background: #fff; color: #1f2933; }
-.subscribe-form__btn { min-height: 32px; padding: 4px 10px; font-size: 0.8rem; border: 0; border-radius: 4px; background: #1c55c4; color: #fff; cursor: pointer; }
-html[data-theme="dark"] .subscribe-form__label { color: #9ba7b4; }
-html[data-theme="dark"] .subscribe-form__input { background: #161b22; color: #e6edf3; border-color: #3a424b; }
-
-/* F068: subscribe form theming, focus ring, no overflow */
-.author__subscribe { min-width: 0; max-width: 100%; }
-.author__subscribe .subscribe-form { max-width: 100%; min-width: 0; }
-.author__subscribe .subscribe-form__input { max-width: 100%; }
+/* F066/F068/F072: Buttondown subscribe card (Follow dropdown below 1024px, always shown above it) */
+.author__subscribe { grid-column: 1 / -1; min-width: 0; max-width: 100%; }
+/* the theme sets white-space: nowrap on author list items; the card text must wrap */
+.sidebar .author__urls li.author__subscribe {
+  display: block;
+  white-space: normal;
+  box-sizing: border-box;
+  margin: 0 0 12px;
+  padding: 10px;
+  border: 1px solid #d0d7de;
+  border-radius: 8px;
+  background: #fff;
+  cursor: auto;
+}
+/* the theme gives every form its own grey background and padding: reset, the li is the card */
+.author__subscribe .subscribe-form { display: flex; flex-direction: column; gap: 6px; min-width: 0; margin: 0; padding: 0; background: transparent; }
+.author__subscribe .subscribe-form__label { margin: 0; font-size: 0.85rem; font-weight: 700; line-height: 1.3; color: #1f2933; }
+.author__subscribe .subscribe-form__input,
+.author__urls-wrapper .author__subscribe .subscribe-form button.subscribe-form__btn {
+  display: block;
+  align-self: stretch;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  margin: 0;
+  font-family: inherit;
+  font-size: 0.85rem;
+  border-radius: 4px;
+}
+.author__subscribe .subscribe-form__input { padding: 4px 8px; border: 1px solid #767676; background: #fff; color: #1f2933; }
+.author__subscribe .subscribe-form__input::placeholder { color: #565e66; opacity: 1; }
+.author__subscribe .subscribe-form__btn { padding: 4px 10px; font-weight: 700; border: 0; background: #1c55c4; color: #fff; cursor: pointer; }
+.author__subscribe .subscribe-form__btn:hover { background: #164aa8; }
+.author__subscribe .subscribe-form__note { margin: 0; font-size: 0.75rem; line-height: 1.35; color: #565e66; }
 .author__subscribe .subscribe-form__input:focus-visible,
 .author__subscribe .subscribe-form__btn:focus-visible { outline: 2px solid #1c55c4; outline-offset: 2px; }
-.author__subscribe .subscribe-form__btn:hover { background: #164aa8; }
-.author__urls-wrapper .author__subscribe .subscribe-form button.subscribe-form__btn { display: inline-block; align-self: flex-start; }
+
+/* F072: below 1024px the dropdown has a fixed width that always fits the viewport */
+@media (max-width: 1023px) {
+  .sidebar .author__urls { box-sizing: border-box; width: 16rem; max-width: calc(100vw - 2rem); }
+}
+
+/* brand icons that are near-black in the theme would vanish on the dark background */
+html[data-theme="dark"] .sidebar .author__urls :is(.fa-map-marker-alt, .fa-github, .fa-envelope-square) { color: #c9d1d9; }
+html[data-theme="dark"] .sidebar .author__urls li.author__subscribe { background: #161b22; border-color: #3d444d; }
+html[data-theme="dark"] .author__subscribe .subscribe-form__label { color: #e6edf3; }
+html[data-theme="dark"] .author__subscribe .subscribe-form__note { color: #9ba7b4; }
+html[data-theme="dark"] .author__subscribe .subscribe-form__input { background: #0d1117; color: #e6edf3; border-color: #6e7681; }
 html[data-theme="dark"] .author__subscribe .subscribe-form__input::placeholder { color: #8b96a3; }
 html[data-theme="dark"] .author__subscribe .subscribe-form__input:focus-visible,
 html[data-theme="dark"] .author__subscribe .subscribe-form__btn:focus-visible { outline-color: #79b8ff; }
-html[data-theme="dark"] .author__subscribe .subscribe-form__btn { background: #2f6fdb; color: #fff; }
-html[data-theme="dark"] .author__subscribe .subscribe-form__btn:hover { background: #4a85ea; }
+html[data-theme="dark"] .author__subscribe .subscribe-form__btn { background: #2a65cc; color: #fff; }
+html[data-theme="dark"] .author__subscribe .subscribe-form__btn:hover { background: #1c55c4; }
+html[data-theme="dark"] .sidebar .author__urls-wrapper button.btn { background: #21262d; border: 1px solid #6e7681; color: #e6edf3; }
+@media (max-width: 1023px) {
+  html[data-theme="dark"] .sidebar .author__urls { background: #161b22; border-color: #3d444d; }
+  html[data-theme="dark"] .sidebar .author__urls::before { border-color: #3d444d transparent; }
+  html[data-theme="dark"] .sidebar .author__urls::after { border-color: #161b22 transparent; }
+}

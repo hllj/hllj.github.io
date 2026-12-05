@@ -2961,9 +2961,9 @@
         "style"
       ],
       "passes": false,
-      "status": "todo",
+      "status": "claimed",
       "source": "proposal:P016",
-      "updated_at": "2026-12-05T08:59:04Z",
+      "updated_at": "2026-12-05T09:14:03Z",
       "attempts": [
         {
           "at": "2026-12-05T08:58:06Z",
@@ -2974,6 +2974,22 @@
           "at": "2026-12-05T08:59:04Z",
           "event": "answer",
           "note": "A: create _pages/about.md with permalink /about/ and the author sidebar, not added to the top menu. Content: copy the self-introduction from the home page."
+        },
+        {
+          "at": "2026-12-05T09:10:23Z",
+          "event": "red",
+          "note": "[0] bash .harness/build.sh; [1] python3 -c \"import re;h=open('_site/blog/pi-bench-harness-iterations/index.html').read();m=re.search(r'<ul class=.author__urls.*?</ul>',h,re.S);u=m.group(0) if m else '';assert u.count('embed-subscribe/van_hop3499')==1 and u.count('No spam. Unsubscribe anytime.')==1 a"
+        },
+        {
+          "at": "2026-12-05T09:13:56Z",
+          "event": "probe",
+          "note": "bad_input=ran failure_midway=ran edge_data=ran real_environment=ran",
+          "spec": "ba22680b5128851744ad11bdb07994222026210b1327157cc2d8fd81e6ab48b3"
+        },
+        {
+          "at": "2026-12-05T09:14:03Z",
+          "event": "claim",
+          "note": ""
         }
       ],
       "answer": "A: create _pages/about.md with permalink /about/ and the author sidebar, not added to the top menu. Content: copy the self-introduction from the home page."

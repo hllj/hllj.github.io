@@ -11,7 +11,7 @@ $(document).ready(function() {
     var show =
       $(".author__urls-wrapper button").length === 0
         ? $(window).width() > 1024 // width should match $large Sass variable
-        : !$(".author__urls-wrapper button").is(":visible");
+        : false; // pages with an author card never make the whole sidebar sticky
     if (show) {
       // fix
       $(".sidebar").addClass("sticky");
@@ -42,6 +42,12 @@ $(document).ready(function() {
       followBtn.first().trigger("focus");
     }
   };
+  // The button is hidden on desktop: close an open dropdown when crossing over
+  $(window).resize(function() {
+    if (followBtn.length && !followBtn.is(":visible") && followBtn.hasClass("open")) {
+      setFollowOpen(false, false);
+    }
+  });
   followBtn.on("click", function() {
     setFollowOpen(!$(".author__urls").hasClass("is--visible"), false);
   });
