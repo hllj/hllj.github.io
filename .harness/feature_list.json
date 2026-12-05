@@ -3058,8 +3058,8 @@
         "subscribe",
         "post"
       ],
-      "passes": false,
-      "status": "claimed",
+      "passes": true,
+      "status": "passing",
       "source": "proposal:P016",
       "attempts": [
         {
@@ -3077,9 +3077,14 @@
           "at": "2026-12-05T09:24:44Z",
           "event": "claim",
           "note": ""
+        },
+        {
+          "at": "2026-12-05T09:28:02Z",
+          "event": "pass",
+          "note": ""
         }
       ],
-      "updated_at": "2026-12-05T09:24:44Z"
+      "updated_at": "2026-12-05T09:28:02Z"
     },
     {
       "category": "functional",

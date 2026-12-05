@@ -170,3 +170,10 @@ Added _includes/post-subscribe.html (config-gated, input id post-bd-email), incl
 Gotcha: .page__content floats left, so a clearing element swallows its own margin-top; an empty .subscribe-clear div precedes the box.
 Verified: 6 verify cmds exit 0, replay 1/1 (F072 2/2; F066/F068/F071/F072 verify ok), headless Chrome (CDP) 320-1280 light/dark, labels, Follow focus, validation, intercepted submit (nothing sent), print, no-JS, all 20 posts. Self-probe recorded. No contract.
 Known (pre-existing, outside description): at 375px CNN-Architecture-Part-2 and SVM-Introduction-Part-1..3 overflow horizontally with or without the box.
+
+## F073 Test report (tester, session 95): PASS
+Ran: init ok; build; `BASE_URL=http://127.0.0.1:4000 .harness/replay.sh F073` 1/1 (F072 2/2 regression); 6 verify cmds exit 0; RED record present.
+Headless Chrome via CDP: 20/20 posts exactly one box, box width = text column at 375/768/1280 (also 320/1023/1024), order content < box < share < related, 360-char email no overflow; light/dark contrast text >=5.48, input border >=3.77, focus rings 2px (screenshots); empty/spaces/abc/a@ invalid, valid submit (preventDefault, nothing sent) posts email+embed to Buttondown, target popupwindow, Enter works; each label focuses own input; Follow at 320/375/1023 focuses bd-email, Escape returns to button; /, /blog/, /about/, categories, tags, 404 no box; print display none; "" and "   " username builds have no box/clear div; no JS exceptions.
+Coverage unavailable (exit 4, no runner). No contract. Not covered: real Buttondown response, other browsers.
+Out of scope (pre-existing, same width with box hidden): at 375px CNN-Architecture-Part-2 and SVM-Introduction-Part-1..3 overflow horizontally (388-512px). Dark-mode prev/next dates look faint (not part of this box).
+Replay by hand: BASE_URL=http://127.0.0.1:4000 .harness/replay.sh F073
