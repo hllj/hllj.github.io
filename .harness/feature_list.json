@@ -2161,7 +2161,8 @@
           "event": "pass",
           "note": ""
         }
-      ]
+      ],
+      "dropped": true
     },
     {
       "category": "functional",
@@ -2951,24 +2952,31 @@
         "On desktop the subscribe field does not take focus automatically when the page loads",
         "With no Buttondown username, desktop shows the links with no Follow button and no card"
       ],
-      "depends_on": [],
+      "depends_on": [
+        "F074"
+      ],
       "tags": [
         "author",
         "subscribe",
         "style"
       ],
       "passes": false,
-      "status": "needs_human",
+      "status": "todo",
       "source": "proposal:P016",
-      "updated_at": "2026-12-05T08:58:06Z",
-      "question": "F072's verify command and EX075 require /about/, but this site has no About page (/about/ returns 404; the self-introduction is the home page /; F073's verify also reads _site/about/index.html). Which do you want? (A) Create a new page _pages/about.md at /about/ with the author sidebar, not added to the top menu - please say what it should contain (a copy of the home page intro, a short new text you provide, or a redirect-free short bio from _config.yml). (B) Do not add a page: check / instead of /about/ in F072 and F073 (this needs a spec amendment to the verify commands, steps and EX075, which you would approve).",
+      "updated_at": "2026-12-05T08:59:04Z",
       "attempts": [
         {
           "at": "2026-12-05T08:58:06Z",
           "event": "ask",
           "note": "F072's verify command and EX075 require /about/, but this site has no About page (/about/ returns 404; the self-introduction is the home page /; F073's verify also reads _site/about/index.html). Which do you want? (A) Create a new page _pages/about.md at /about/ with the author sidebar, not added to the top menu - please say what it should contain (a copy of the home page intro, a short new text you provide, or a redirect-free short bio from _config.yml). (B) Do not add a page: check / instead of /about/ in F072 and F073 (this needs a spec amendment to the verify commands, steps and EX075, which you would approve)."
+        },
+        {
+          "at": "2026-12-05T08:59:04Z",
+          "event": "answer",
+          "note": "A: create _pages/about.md with permalink /about/ and the author sidebar, not added to the top menu. Content: copy the self-introduction from the home page."
         }
-      ]
+      ],
+      "answer": "A: create _pages/about.md with permalink /about/ and the author sidebar, not added to the top menu. Content: copy the self-introduction from the home page."
     },
     {
       "category": "functional",
@@ -3032,6 +3040,107 @@
       "passes": false,
       "status": "todo",
       "source": "proposal:P016"
+    },
+    {
+      "category": "functional",
+      "priority": 74,
+      "id": "F074",
+      "description": "The home page shows only the list of posts, and a new About page at /about/ holds the author's introduction moved from the home page: the same text and both photos, with the author sidebar. 'About' is the last item in the top menu.",
+      "steps": [
+        "Open /: no introduction text or intro photo; author sidebar, 'Recent Posts' heading, post cards, pagination and 'View all posts' link as before",
+        "Open /page2/ and the last paginated page: only the post list, pagination works",
+        "Open /about/: titled About, sections 'Mình là ai ?', 'Học tập và công việc', 'Về blog này', closing disclaimer and both photos with captions, same order and wording as the old home page",
+        "On /about/ both photos load (HTTP 200, naturalWidth > 0), author sidebar as on other pages",
+        "/about/ has no comments, share buttons or related posts",
+        "Click About in the top menu: opens /about/",
+        "At 375, 768, 1280px light and dark: no horizontal overflow on / or /about/, captions readable, six menu items do not overlap title or subtitle",
+        "Create _pages/about.md with permalink /about/; intro lives in index.html; keep image paths through relative_url"
+      ],
+      "verify": [
+        "bash .harness/build.sh",
+        "python3 -c \"h=open('_site/about/index.html',encoding='utf-8').read();assert all(s in h for s in ['Mình là ai ?','Học tập và công việc','Về blog này','Mọi nội dung trong blog này','274002856_5357499457627483_4653595430961669494_n.jpeg','home_page_1.jpg','author__urls'])\"",
+        "python3 -c \"import glob;ps=['_site/index.html']+glob.glob('_site/page*/index.html');bad=['Mình là ai','Học tập và công việc','Về blog này','home_page_1.jpg'];assert all('archive__item' in h and 'author__urls' in h and not any(s in h for s in bad) for h in [open(p,encoding='utf-8').read() for p in ps])\"",
+        "python3 -c \"import re;h=open('_site/about/index.html',encoding='utf-8').read();assert not re.search(r'<img[^>]+src=.images/',h)\"",
+        "python3 -c \"import re;h=open('_site/index.html',encoding='utf-8').read();assert re.search(r'masthead[\\s\\S]*href=.[^ >]*/about/',h)\""
+      ],
+      "examples": [
+        {
+          "id": "EX077",
+          "name": "about page shows the introduction",
+          "confirmed_by": "user",
+          "input": {
+            "method": "GET",
+            "path": "/about/",
+            "headers": {},
+            "query": {},
+            "body": {}
+          },
+          "expect": {
+            "status": 200,
+            "body": "Mình là ai ?"
+          },
+          "assertions": {
+            "status": "exact",
+            "body": "contains"
+          }
+        },
+        {
+          "id": "EX078",
+          "name": "home is the post list without the introduction",
+          "confirmed_by": "user",
+          "input": {
+            "method": "GET",
+            "path": "/",
+            "headers": {},
+            "query": {},
+            "body": {}
+          },
+          "expect": {
+            "status": 200,
+            "body": "^(?![\\s\\S]*Mình là ai)[\\s\\S]*archive__item[\\s\\S]*$"
+          },
+          "assertions": {
+            "status": "exact",
+            "body": "regex"
+          }
+        },
+        {
+          "id": "EX079",
+          "name": "top menu links to About",
+          "confirmed_by": "user",
+          "input": {
+            "method": "GET",
+            "path": "/",
+            "headers": {},
+            "query": {},
+            "body": {}
+          },
+          "expect": {
+            "status": 200,
+            "body": "masthead[\\s\\S]*href=\"[^\"]*/about/\""
+          },
+          "assertions": {
+            "status": "exact",
+            "body": "regex"
+          }
+        }
+      ],
+      "assumptions": [
+        "The introduction is moved as is, no rewriting or translation",
+        "The page and menu item are named 'About'",
+        "Home keeps author sidebar, 'Recent Posts', 5 posts per page, pagination, 'View all posts'",
+        "The introduction no longer appears on any home page including page 2+",
+        "Sidebar bio, site title and subtitle unchanged",
+        "This replaces the home intro images behaviour (F058) and the earlier choice to keep About out of the menu"
+      ],
+      "depends_on": [],
+      "tags": [
+        "home",
+        "about"
+      ],
+      "passes": false,
+      "status": "todo",
+      "source": "proposal:P017"
     }
   ]
 }
