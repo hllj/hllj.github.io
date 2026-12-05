@@ -331,3 +331,9 @@ Replay by hand: build with the test config into a temp dir, serve it, then BASE_
 ## Session 92 - F072 (coder): blocked on a human decision, no product code change
 init ok. Confirmed /about/ is 404 and _site/about/ is absent after a fresh build, so F072 verify[2] and EX075 cannot pass; F073 verify reads _site/about/index.html too. Filed `ask` on F072 (A: create /about/, content to be given; B: amend F072/F073 to use /). Not claimed, no RED recorded, no self-probe.
 Hints once answered: markup is _includes/author-profile.html (button, then ul#author-urls with li.author__subscribe first); bug rules are in _post-ux.scss (~line 537 li:first-child grid, ~line 809 .author__urls-wrapper .btn inline-flex, which also overrides the theme's desktop button hide; form styles ~line 1000); stickySideBar in assets/js/_main.js keys on button visibility.
+
+## Session 93 - F074 (coder)
+Moved the home intro unchanged into new _pages/about.md (/about/, single layout, author sidebar); index.html is now front matter only; added About as last menu item. Also fixed greedy-nav (assets/js/plugins/jquery.greedy-navigation.js, main.min.js rebuilt): it ignored the theme toggle width, so with six items "Home" was clipped under the subtitle at 768; it now also re-measures after web fonts load.
+Verified: 5 verify cmds exit 0, replay 3/3 (dev and production build), body diff identical, iframe measurement 320-1280, menu click at 375, headless screenshots. No contract. Self-probe recorded.
+Known (outside description): About shows the theme's "N min read" line under the title; dark headless screenshots show the author-card Follow/subscribe styling issue that belongs to F072; second photo is lazy-loaded like post images.
+Hints: /about/ now exists, so F072's open `ask` (about missing /about/) is resolved by this feature.

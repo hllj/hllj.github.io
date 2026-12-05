@@ -10,3 +10,5 @@ main:
     url: /reading/
   - title: "Categories"
     url: /categories/
+  - title: "About"
+    url: /about/

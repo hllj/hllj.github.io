@@ -3139,8 +3139,27 @@
         "about"
       ],
       "passes": false,
-      "status": "todo",
-      "source": "proposal:P017"
+      "status": "claimed",
+      "source": "proposal:P017",
+      "attempts": [
+        {
+          "at": "2026-12-05T09:05:01Z",
+          "event": "red",
+          "note": "[0] bash .harness/build.sh; [1] python3 -c \"h=open('_site/about/index.html',encoding='utf-8').read();assert all(s in h for s in ['Mình là ai ?','Học tập và công việc','Về blog này','Mọi nội dung trong blog này','274002856_5357499457627483_4653595430961669494_n.jpeg','home_page_1.jp"
+        },
+        {
+          "at": "2026-12-05T09:06:29Z",
+          "event": "probe",
+          "note": "bad_input=ran failure_midway=not_applicable edge_data=ran real_environment=ran",
+          "spec": "479e49e614e9da0cf239e30c69cdef58978de9626601162dcd031680a91eb135"
+        },
+        {
+          "at": "2026-12-05T09:06:31Z",
+          "event": "claim",
+          "note": ""
+        }
+      ],
+      "updated_at": "2026-12-05T09:06:31Z"
     }
   ]
 }
