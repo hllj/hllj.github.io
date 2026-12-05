@@ -337,3 +337,9 @@ Moved the home intro unchanged into new _pages/about.md (/about/, single layout,
 Verified: 5 verify cmds exit 0, replay 3/3 (dev and production build), body diff identical, iframe measurement 320-1280, menu click at 375, headless screenshots. No contract. Self-probe recorded.
 Known (outside description): About shows the theme's "N min read" line under the title; dark headless screenshots show the author-card Follow/subscribe styling issue that belongs to F072; second photo is lazy-loaded like post images.
 Hints: /about/ now exists, so F072's open `ask` (about missing /about/) is resolved by this feature.
+
+## F074 Test report (tester, session 93): PASS
+Ran: init ok; fresh build; `BASE_URL=http://127.0.0.1:4000 .harness/replay.sh F074` 3/3 (replay.base_url not configured in config.json); the verify cmds pass. About body identical to the previous index.html body (git show bc3521d7). Headless Chrome via CDP: /, /page2/, /page4/ post list only, 5 cards, pagination and View all; /about/ photos naturalWidth 1536/1080; 320/375/768/1280 light+dark no overflow/overlap/clipping; resize sweep 1280->320->1280 clean; real click on About (1280, and via hamburger at 375); no JS errors; screenshots viewed. Coverage unavailable (exit 4). No contract; no red-skip.
+Regression: re-ran verify cmds of passing features; only F060 verify[3] exits 1 (git diff of author sidebar files since an old commit; F074 does not touch them).
+Notes, not failures: at 375/768 About sits in the hamburger menu; About shows "2 min read" under the title; dark 1280 author card (pale subscribe box, faint Follow) is the F072 issue, also on other pages.
+Replay by hand: BASE_URL=http://127.0.0.1:4000 .harness/replay.sh F074

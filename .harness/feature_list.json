@@ -3138,8 +3138,8 @@
         "home",
         "about"
       ],
-      "passes": false,
-      "status": "claimed",
+      "passes": true,
+      "status": "passing",
       "source": "proposal:P017",
       "attempts": [
         {
@@ -3157,9 +3157,14 @@
           "at": "2026-12-05T09:06:31Z",
           "event": "claim",
           "note": ""
+        },
+        {
+          "at": "2026-12-05T09:09:18Z",
+          "event": "pass",
+          "note": ""
         }
       ],
-      "updated_at": "2026-12-05T09:06:31Z"
+      "updated_at": "2026-12-05T09:09:18Z"
     }
   ]
 }
