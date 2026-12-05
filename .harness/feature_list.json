@@ -3315,8 +3315,8 @@
         "footer",
         "author"
       ],
-      "passes": false,
-      "status": "claimed",
+      "passes": true,
+      "status": "passing",
       "source": "proposal:P018",
       "attempts": [
         {
@@ -3334,9 +3334,14 @@
           "at": "2026-12-05T09:36:03Z",
           "event": "claim",
           "note": ""
+        },
+        {
+          "at": "2026-12-05T09:42:43Z",
+          "event": "pass",
+          "note": ""
         }
       ],
-      "updated_at": "2026-12-05T09:36:03Z"
+      "updated_at": "2026-12-05T09:42:43Z"
     }
   ]
 }
