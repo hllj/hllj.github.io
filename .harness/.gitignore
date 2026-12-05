@@ -32,3 +32,9 @@ replay.sh
 report.sh
 coverage.sh
 calibrate.sh
+usage-queue.jsonl
+usage-queue.jsonl.work
+.step_last.json
+.goal.snapshot
+.contracts_gate.json
+contract.sh

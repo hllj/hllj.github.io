@@ -2557,7 +2557,7 @@
         "subscribe"
       ],
       "passes": false,
-      "status": "todo",
+      "status": "claimed",
       "source": "proposal:P014",
       "attempts": [
         {
@@ -2574,9 +2574,25 @@
           "at": "2026-11-21T10:33:14Z",
           "event": "pass",
           "note": ""
+        },
+        {
+          "at": "2026-12-05T08:55:44Z",
+          "event": "red-skip",
+          "note": "behaviour already implemented (earlier pass); F066 reopened only because P016 reworded the description"
+        },
+        {
+          "at": "2026-12-05T08:55:45Z",
+          "event": "probe",
+          "note": "bad_input=ran failure_midway=ran edge_data=ran real_environment=ran",
+          "spec": "080bd9c414bcd1aa1eb411172578d26d45a50fdd12aa8d2202728978b164d9e4"
+        },
+        {
+          "at": "2026-12-05T08:55:45Z",
+          "event": "claim",
+          "note": ""
         }
       ],
-      "updated_at": "2026-11-21T10:33:14Z"
+      "updated_at": "2026-12-05T08:55:45Z"
     },
     {
       "category": "functional",
