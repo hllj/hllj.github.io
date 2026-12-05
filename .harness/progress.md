@@ -327,3 +327,7 @@ init ok. Replay: BASE_URL=http://127.0.0.1:4871 .harness/replay.sh F066 -> 1/1 P
 Out of scope (F072 layout): headless 1280 screenshot in dark scheme shows the form on a light grey box with a faint label and a white Follow button with near-invisible text. Dark headless screenshots are unreliable here, so check by hand while doing F072.
 Replay by hand: build with the test config into a temp dir, serve it, then BASE_URL=<url> .harness/replay.sh F066.
 - Session 91 curator: refreshed .harness/learnings.md (live Buttondown username, P016/F072-F073 notes, /about/ gap, replay and JS build commands).
+
+## Session 92 - F072 (coder): blocked on a human decision, no product code change
+init ok. Confirmed /about/ is 404 and _site/about/ is absent after a fresh build, so F072 verify[2] and EX075 cannot pass; F073 verify reads _site/about/index.html too. Filed `ask` on F072 (A: create /about/, content to be given; B: amend F072/F073 to use /). Not claimed, no RED recorded, no self-probe.
+Hints once answered: markup is _includes/author-profile.html (button, then ul#author-urls with li.author__subscribe first); bug rules are in _post-ux.scss (~line 537 li:first-child grid, ~line 809 .author__urls-wrapper .btn inline-flex, which also overrides the theme's desktop button hide; form styles ~line 1000); stickySideBar in assets/js/_main.js keys on button visibility.

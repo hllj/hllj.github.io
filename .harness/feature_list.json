@@ -2958,8 +2958,17 @@
         "style"
       ],
       "passes": false,
-      "status": "todo",
-      "source": "proposal:P016"
+      "status": "needs_human",
+      "source": "proposal:P016",
+      "updated_at": "2026-12-05T08:58:06Z",
+      "question": "F072's verify command and EX075 require /about/, but this site has no About page (/about/ returns 404; the self-introduction is the home page /; F073's verify also reads _site/about/index.html). Which do you want? (A) Create a new page _pages/about.md at /about/ with the author sidebar, not added to the top menu - please say what it should contain (a copy of the home page intro, a short new text you provide, or a redirect-free short bio from _config.yml). (B) Do not add a page: check / instead of /about/ in F072 and F073 (this needs a spec amendment to the verify commands, steps and EX075, which you would approve).",
+      "attempts": [
+        {
+          "at": "2026-12-05T08:58:06Z",
+          "event": "ask",
+          "note": "F072's verify command and EX075 require /about/, but this site has no About page (/about/ returns 404; the self-introduction is the home page /; F073's verify also reads _site/about/index.html). Which do you want? (A) Create a new page _pages/about.md at /about/ with the author sidebar, not added to the top menu - please say what it should contain (a copy of the home page intro, a short new text you provide, or a redirect-free short bio from _config.yml). (B) Do not add a page: check / instead of /about/ in F072 and F073 (this needs a spec amendment to the verify commands, steps and EX075, which you would approve)."
+        }
+      ]
     },
     {
       "category": "functional",
